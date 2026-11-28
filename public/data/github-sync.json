@@ -1,6 +1,6 @@
 {
   "username": "anuradhaagaur",
-  "syncedAt": "2026-11-28T08:45:00.000Z",
+  "syncedAt": "2026-11-28T19:14:01.846Z",
   "source": "static-snapshot",
   "rateLimited": false,
   "totalPublicRepos": 20,
@@ -11,19 +11,20 @@
       "fullName": "anuradhaagaur/Portfolio.Anuradha",
       "description": null,
       "htmlUrl": "https://github.com/anuradhaagaur/Portfolio.Anuradha",
-      "homepage": null,
-      "language": null,
+      "homepage": "https://portfolioanuradha.vercel.app",
+      "language": "TypeScript",
       "topics": [],
       "stars": 0,
       "forks": 0,
       "fork": false,
       "archived": false,
-      "size": 0,
+      "size": 4745,
       "defaultBranch": "main",
       "createdAt": "2026-11-28T08:44:23Z",
-      "updatedAt": "2026-11-28T08:44:24Z",
-      "pushedAt": "2026-11-28T08:44:24Z",
-      "category": "Web Development"
+      "updatedAt": "2026-11-28T09:26:10Z",
+      "pushedAt": "2026-11-28T18:23:38Z",
+      "readmeExcerpt": "The Impossible Space — Anuradha Gaur Immersive surreal-architectural developer portfolio for **Anuradha Gaur** (B.Tech CSE, Newton School of Technology, ADYPU), featuring a 3D WebGL architectural environment, verified open-source engineering log (`S-AI-Projects/exercism-javascript`), evidence-backed technical arsenal, ",
+      "category": "Open Source"
     },
     {
       "id": 1470135524,
@@ -43,6 +44,7 @@
       "createdAt": "2026-11-24T12:29:28Z",
       "updatedAt": "2026-11-24T12:33:04Z",
       "pushedAt": "2026-11-24T12:30:23Z",
+      "readmeExcerpt": "THE MATRIX OF LANGUAGE An Interactive Language Model Perplexity Explorer > *\"EVERY WORD IS A PREDICTION.\"* **The Matrix of Language** is an interactive, cinematic web application that demystifies causal language modeling, tokenization, conditional probabilities, and perplexity. Designed with a cyberpunk aesthetic, it a",
       "category": "AI / ML"
     },
     {
@@ -63,7 +65,7 @@
       "createdAt": "2026-11-23T13:38:36Z",
       "updatedAt": "2026-11-23T13:38:36Z",
       "pushedAt": "2026-11-23T04:01:45Z",
-      "category": "Open Source"
+      "category": "Other Projects"
     },
     {
       "id": 1463975885,
@@ -83,6 +85,7 @@
       "createdAt": "2026-11-19T10:13:04Z",
       "updatedAt": "2026-11-19T10:16:01Z",
       "pushedAt": "2026-11-19T10:15:36Z",
+      "readmeExcerpt": "GROQ LAB — Interactive LLM Playground **GROQ LAB** is a high-performance AI experimentation playground powered by the Groq API and ultra-low latency LPU inference. Designed for AI engineers, researchers, and prompt designers, GROQ LAB bridges the gap between chat consoles and formal prompt engineering environments. It ",
       "category": "AI / ML"
     },
     {
@@ -103,6 +106,7 @@
       "createdAt": "2026-11-18T10:00:05Z",
       "updatedAt": "2026-11-18T10:02:00Z",
       "pushedAt": "2026-11-18T10:00:31Z",
+      "readmeExcerpt": "TOKENVERSE — The Liquid Interface An Interactive Journey from Words to Vectors [](https://github.com/anuradhaagaur/tokenverse) [](https://threejs.org/) [-10B981?style=for-the-badge)](index.html) **TOKENVERSE** is an experimental, award-winning digital laboratory experience that demonstrates how human language dissolves",
       "category": "Web Development"
     },
     {
@@ -143,7 +147,8 @@
       "createdAt": "2026-10-28T06:43:09Z",
       "updatedAt": "2026-10-28T06:49:07Z",
       "pushedAt": "2026-10-28T06:44:37Z",
-      "category": "Web Development"
+      "readmeExcerpt": "The Impossible Space — Anuradha Gaur > **An immersive surreal architectural portfolio exploring artificial intelligence, software systems, and impossible geometric storytelling.** --- 🏛 Concept & Art Direction **The Impossible Space** departs from traditional grid-based developer portfolios to build an interactive, br",
+      "category": "AI / ML"
     },
     {
       "id": 1425314734,
@@ -163,7 +168,7 @@
       "createdAt": "2026-10-19T08:18:53Z",
       "updatedAt": "2026-10-19T08:19:50Z",
       "pushedAt": "2026-10-19T08:19:46Z",
-      "category": "Tools"
+      "category": "Python"
     },
     {
       "id": 1392115792,
@@ -203,6 +208,7 @@
       "createdAt": "2026-09-27T18:57:55Z",
       "updatedAt": "2026-09-27T19:14:01Z",
       "pushedAt": "2026-09-27T19:12:05Z",
+      "readmeExcerpt": "PACKWISE AI 2.0 — Intelligent Food Packaging Recommendations [](https://vitejs.dev/) [](https://reactjs.org/) [](https://www.typescriptlang.org/) [](https://tailwindcss.com/) [](https://supabase.com/) PACKWISE AI is a decision-support and rapid prototyping platform designed for food technologists, packaging engineers, ",
       "category": "AI / ML"
     },
     {
@@ -223,6 +229,7 @@
       "createdAt": "2026-09-27T12:31:07Z",
       "updatedAt": "2026-09-27T12:46:51Z",
       "pushedAt": "2026-09-27T12:46:48Z",
+      "readmeExcerpt": "NOIR - Streetwear NOIR is a simple streetwear brand website created using HTML and CSS. The website focuses on a clean and minimal design inspired by music, art and everyday city life. Features - Home page with a video hero section - Streetwear collection section - Product cards with images and prices - About NOIR sect",
       "category": "Web Development"
     },
     {
@@ -243,6 +250,7 @@
       "createdAt": "2026-08-27T10:39:32Z",
       "updatedAt": "2026-08-27T10:39:32Z",
       "pushedAt": "2026-08-27T06:24:46Z",
+      "readmeExcerpt": "Suraag AI: Forensic Intelligence Platform **Suraag AI** is a state-of-the-art, mathematically rigorous forensic intelligence and reconstruction platform. Designed for law enforcement, intelligence agencies, and elite investigators, Suraag AI fuses fragmented evidence into verifiable, multi-dimensional intelligence doss",
       "category": "AI / ML"
     },
     {
@@ -263,7 +271,7 @@
       "createdAt": "2026-07-23T10:06:10Z",
       "updatedAt": "2026-07-23T11:19:02Z",
       "pushedAt": "2026-07-23T10:41:47Z",
-      "category": "AI / ML"
+      "category": "Web Development"
     },
     {
       "id": 1291790204,
@@ -323,7 +331,7 @@
       "createdAt": "2026-07-07T07:04:56Z",
       "updatedAt": "2026-07-07T07:04:57Z",
       "pushedAt": "2026-07-10T05:52:27Z",
-      "category": "Web Development"
+      "category": "Other Projects"
     },
     {
       "id": 1291863333,
@@ -363,13 +371,13 @@
       "createdAt": "2026-07-07T05:07:20Z",
       "updatedAt": "2026-07-07T05:07:20Z",
       "pushedAt": "2026-07-06T12:36:31Z",
-      "category": "AI / ML"
+      "category": "Other Projects"
     },
     {
       "id": 1291768002,
       "name": "flowpilot",
       "fullName": "anuradhaagaur/flowpilot",
-      "description": "A thoughtfully crafted project management workspace for startups, student teams, and creators\u2014featuring Kanban boards, task management, analytics, and a modern soft-brutalist UI built with React, TypeScript, and Tailwind CSS.",
+      "description": "A thoughtfully crafted project management workspace for startups, student teams, and creators—featuring Kanban boards, task management, analytics, and a modern soft-brutalist UI built with React, TypeScript, and Tailwind CSS.",
       "htmlUrl": "https://github.com/anuradhaagaur/flowpilot",
       "homepage": "https://flowpilot-omega-woad.vercel.app",
       "language": null,
@@ -383,7 +391,7 @@
       "createdAt": "2026-07-07T04:51:09Z",
       "updatedAt": "2026-07-07T04:51:09Z",
       "pushedAt": "2026-07-06T18:05:03Z",
-      "category": "AI / ML"
+      "category": "Web Development"
     },
     {
       "id": 1291454813,
@@ -403,13 +411,13 @@
       "createdAt": "2026-07-06T20:21:41Z",
       "updatedAt": "2026-07-06T20:21:41Z",
       "pushedAt": "2026-07-01T18:24:51Z",
-      "category": "AI / ML"
+      "category": "Web Development"
     }
   ],
   "languageTotals": {
-    "TypeScript": 4,
+    "TypeScript": 5,
+    "HTML": 3,
     "Python": 2,
-    "CSS": 1,
-    "HTML": 3
+    "CSS": 1
   }
 }
