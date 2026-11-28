@@ -53,7 +53,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full flex flex-col justify-between px-6 pt-28 pb-14 md:px-14 border-t border-[#C8B89A]/20 bg-gradient-to-b from-transparent via-[#101010]/70 to-[#0a0a0a]"
+      className="relative min-h-screen w-full flex flex-col justify-between px-6 pt-28 pb-14 md:px-14 border-t border-[#C8B89A]/20 bg-gradient-to-b from-transparent via-[#060913]/50 to-[#060913]/85"
     >
       <div className="max-w-6xl w-full mx-auto my-auto">
         <div className="text-center mb-14">

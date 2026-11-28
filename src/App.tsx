@@ -7,6 +7,7 @@ import { FallbackCanvas } from './components/canvas/FallbackCanvas';
 import { IntroLoader } from './components/ui/IntroLoader';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/ui/Navbar';
+import { SolarNavigatorHUD } from './components/ui/SolarNavigatorHUD';
 import { HeroSection } from './components/ui/HeroSection';
 import { AboutSection } from './components/ui/AboutSection';
 import { FoldingSection } from './components/ui/FoldingSection';
@@ -57,6 +58,7 @@ export function App() {
   const [manualFold, setManualFold] = useState<number | null>(null);
   const [scrollFold, setScrollFold] = useState<number>(0);
   const [scrollRatio, setScrollRatio] = useState<number>(0);
+  const [explorerMode, setExplorerMode] = useState<boolean>(false);
   const [hasWebGL, setHasWebGL] = useState<boolean>(true);
   const [blueprintMode, setBlueprintMode] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
@@ -145,6 +147,10 @@ export function App() {
   useEffect(() => {
     let buffer = '';
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && explorerMode) {
+        setExplorerMode(false);
+        return;
+      }
       if (e.shiftKey && e.key.toLowerCase() === 'i') {
         setBlueprintMode((prev) => !prev);
         return;
@@ -161,7 +167,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [explorerMode]);
 
   const effectiveFold = manualFold !== null ? manualFold : scrollFold;
 
@@ -169,6 +175,20 @@ export function App() {
     const target = document.getElementById('projects');
     if (target) {
       target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  };
+
+  const handleSelectPlanetTarget = (targetSection: ChamberId, projectId?: string) => {
+    setExplorerMode(false);
+    const el = document.getElementById(targetSection);
+    if (el) {
+      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+    if (projectId) {
+      const match = CURATED_PROJECTS.find((p) => p.id === projectId);
+      if (match) {
+        setTimeout(() => setSelectedProject(match), 420);
+      }
     }
   };
 
@@ -185,7 +205,7 @@ export function App() {
 
   return (
     <div
-      className={`relative min-h-screen w-full bg-[#101010] text-[#F4F0E8] selection:bg-[#C8B89A]/30 selection:text-[#F4F0E8] ${
+      className={`relative min-h-screen w-full bg-[#060913] text-[#F4F0E8] selection:bg-[#C8B89A]/30 selection:text-[#F4F0E8] ${
         blueprintMode ? 'blueprint-mode' : ''
       }`}
     >
@@ -201,11 +221,11 @@ export function App() {
       {hasWebGL && !reducedMotion ? (
         <ImpossibleSpaceCanvas
           currentChamber={currentChamber}
-          foldProgress={effectiveFold}
           scrollRatio={scrollRatio}
-          introActive={!introDone}
+          explorerMode={explorerMode}
           blueprintMode={blueprintMode}
           reducedMotion={reducedMotion}
+          onSelectTarget={handleSelectPlanetTarget}
         />
       ) : (
         <FallbackCanvas />
@@ -219,15 +239,27 @@ export function App() {
         onToggleBlueprint={() => setBlueprintMode((v) => !v)}
       />
 
+      <SolarNavigatorHUD
+        explorerMode={explorerMode}
+        onToggleExplorer={() => setExplorerMode((v) => !v)}
+        onSelectPlanet={handleSelectPlanetTarget}
+        reducedMotion={reducedMotion}
+      />
+
       {blueprintMode && (
-        <div className="fixed bottom-4 left-4 z-50 px-3 py-1.5 rounded-sm bg-[#101010]/90 border border-[#C8B89A]/50 font-mono text-[10px] text-[#C8B89A] tracking-widest">
-          DIRECTOR&apos;S SLATE ACTIVE · PRESS SHIFT+I TO EXIT
+        <div className="fixed bottom-4 left-4 z-50 px-3 py-1.5 rounded-sm bg-[#060913]/90 border border-[#C8B89A]/50 font-mono text-[10px] text-[#C8B89A] tracking-widest">
+          ORBITAL WIREFRAME ACTIVE · PRESS SHIFT+I TO EXIT
         </div>
       )}
 
-      <main className="relative z-20 w-full flex flex-col">
+      <main
+        className={`relative z-20 w-full flex flex-col transition-opacity duration-500 ${
+          explorerMode ? 'opacity-0 pointer-events-none select-none' : 'opacity-100'
+        }`}
+      >
         <HeroSection
           onExploreWork={handleExploreWork}
+          onOpenSolarExplorer={() => setExplorerMode(true)}
           introComplete={introDone}
           reducedMotion={reducedMotion}
         />

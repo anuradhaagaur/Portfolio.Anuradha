@@ -14,7 +14,7 @@ export const FoldingSection: React.FC<FoldingSectionProps> = ({
   return (
     <section
       id="fold"
-      className="relative w-full py-20 px-6 md:px-14 border-y border-[#C8B89A]/15 bg-[#101010]/70"
+      className="relative w-full py-16 px-6 md:px-14 border-y border-[#C8B89A]/15 bg-[#060913]/45 backdrop-blur-sm"
     >
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div>

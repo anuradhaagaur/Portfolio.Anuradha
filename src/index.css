@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --cinema-black: #101010;
+  --cinema-black: #070a14;
+  --cinema-navy: #0c1326;
   --cinema-charcoal: #242321;
   --cinema-ivory: #f4f0e8;
   --cinema-champagne: #c8b89a;
@@ -15,10 +16,10 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: #070a14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2c29;
+  background: #242b42;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -27,39 +28,39 @@
 
 html,
 body {
-  background-color: #101010;
+  background-color: #070a14;
   color: #f4f0e8;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   width: 100%;
 }
 
-/* Subtle 35mm Film Grain */
+/* Subtle 35mm Cosmic Grain */
 .stone-noise-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  opacity: 0.032;
+  opacity: 0.026;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Theatrical Vignette */
+/* Deep-Space Vignette (keeps the center open so the 3D Solar System shines through) */
 .cinematic-vignette {
   background: radial-gradient(
     ellipse at 50% 45%,
-    transparent 35%,
-    rgba(16, 16, 16, 0.58) 78%,
-    #101010 100%
+    transparent 42%,
+    rgba(6, 9, 19, 0.5) 84%,
+    rgba(5, 7, 14, 0.88) 100%
   );
   pointer-events: none;
 }
 
-/* Cinema Charcoal Matte Surface (restrained, editorial, non-neon) */
+/* Cosmic Charcoal Glass Surface (preserves text contrast while letting stars/planets pass behind) */
 .arch-glass {
-  background: linear-gradient(160deg, rgba(36, 35, 33, 0.78), rgba(16, 16, 16, 0.92));
+  background: linear-gradient(160deg, rgba(16, 20, 34, 0.78), rgba(10, 13, 24, 0.86));
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(200, 184, 154, 0.16);
+  border: 1px solid rgba(200, 184, 154, 0.18);
   box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
 }
 
@@ -68,20 +69,20 @@ body {
 }
 
 .arch-glass-hover:hover {
-  border-color: rgba(200, 184, 154, 0.45);
+  border-color: rgba(200, 184, 154, 0.48);
   box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.95);
 }
 
-/* Director's Blueprint Slate Overlay (Easter Egg) */
+/* Director's Orbital Wireframe Overlay (Easter Egg) */
 .blueprint-mode .arch-glass {
-  background: rgba(16, 16, 16, 0.94);
+  background: rgba(8, 12, 24, 0.92);
   border-color: rgba(200, 184, 154, 0.45);
   background-image: linear-gradient(rgba(200, 184, 154, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(200, 184, 154, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Custom Cinema Cursor - fine pointer desktop only */
+/* Custom Cursor - fine pointer desktop only */
 @media (hover: hover) and (pointer: fine) {
   .custom-cursor-active,
   .custom-cursor-active * {
