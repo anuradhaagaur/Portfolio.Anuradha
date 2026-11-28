@@ -116,10 +116,28 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="lg:col-span-7 flex flex-col gap-7 pointer-events-auto"
           >
-            <div className="p-7 sm:p-10 rounded-sm arch-glass border border-[#C8B89A]/20 border-l-2 border-l-[#C8B89A] space-y-5 text-[#F4F0E8]/90 text-base sm:text-lg font-light leading-relaxed shadow-cinema-frame">
+            <div className="p-7 sm:p-10 rounded-sm arch-glass border border-[#C8B89A]/20 border-l-2 border-l-[#C8B89A] space-y-5 text-[#F4F0E8]/90 text-base sm:text-[17px] font-light leading-relaxed shadow-cinema-frame">
+              <div className="border-b border-[#C8B89A]/20 pb-5">
+                <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#F4F0E8] tracking-wide uppercase">
+                  {PROFILE.aboutTitle}
+                </h3>
+                <p className="mt-2 font-serif italic text-lg sm:text-xl text-[#C8B89A]">
+                  {PROFILE.aboutLead}
+                </p>
+              </div>
+
               {PROFILE.aboutParagraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
+
+              <div className="pt-4 border-t border-[#C8B89A]/20 space-y-2">
+                <p className="font-sans text-base sm:text-lg font-semibold text-[#F4F0E8]">
+                  {PROFILE.aboutClosingBold}
+                </p>
+                <p className="font-serif italic text-lg text-[#C8B89A]">
+                  {PROFILE.aboutClosingItalic}
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">

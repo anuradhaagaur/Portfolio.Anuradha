@@ -4,12 +4,18 @@ export const PROFILE = {
   headline: 'Building intelligent systems. Exploring impossible ideas. Turning concepts into products.',
   heroDescription:
     'Computer Science undergraduate at Newton School of Technology, interested in AI, software engineering, automation, and building technology that solves meaningful problems.',
+  aboutTitle: 'EVERY UNIVERSE STARTS WITH A QUESTION.',
+  aboutLead: 'Some people follow instructions. I like understanding why they exist.',
   aboutParagraphs: [
-    'I am a First Year B.Tech Computer Science and Engineering undergraduate at Newton School of Technology, ADYPU in Pune, India, focused on artificial intelligence, software engineering, automation, and intelligent decision systems.',
-    'Rather than treating software as isolated classroom syntax, I build end-to-end applications and experimental tools—from forensic graph intelligence in SURAAG AI and multi-criteria packaging recommendation in AAVRAN AI (Packwise AI) to in-browser LLM telemetry laboratories like GROQ LAB and Matrix of Language.',
-    'Alongside project development, I contribute verification runners, canonical metadata analyses, and documentation to S-AI-Projects/exercism-javascript on GitHub, compete in hackathons including NST Vanguards and the Smart India Hackathon internal round, and help organize campus developer initiatives such as Hacktoberfest.',
-    'My objective is to grow through software engineering and AI engineering internships where I can contribute to real-world products, strengthen systems thinking, and learn from experienced engineering teams.',
+    "I'm Anuradha — a Computer Science Engineering student, curious problem-solver, and someone who finds excitement in turning ideas into something real. I have a curiosity that constantly takes me beyond what I already know, pushing me to question, explore and experiment.",
+    "Technology is my playground, ideas are my starting point, and experimentation is how I learn. I'm fascinated by the intersection of artificial intelligence, creativity and technology. I enjoy exploring how things work, challenging conventional approaches, and discovering possibilities that aren't immediately obvious.",
+    "For me, building something isn't just about writing code. It's about understanding a problem, connecting seemingly unrelated ideas, and creating solutions that make a difference.",
+    'From exploring AI-powered systems to developing innovative solutions at hackathons, I love taking ideas from the drawing board to working prototypes. Every project teaches me something new, every challenge gives me another reason to explore, and every experience adds a new perspective to the way I think.',
+    "Beyond technology, I'm someone who loves discovering new places, collecting little memories, exploring creative ideas, and finding inspiration in everyday experiences. I believe there's always something interesting to learn, create or discover if you're curious enough to look.",
+    "I'm here to learn, build, explore, make mistakes, and create things worth remembering. I'm still figuring out just how far curiosity can take me, and that's the exciting part.",
   ],
+  aboutClosingBold: "Not just interested in what's possible. Interested in what could be possible next.",
+  aboutClosingItalic: 'This is just the beginning of the story.',
   educationSummary: {
     degree: 'B.Tech in Computer Science and Engineering',
     institution: 'Newton School of Technology, ADYPU',
