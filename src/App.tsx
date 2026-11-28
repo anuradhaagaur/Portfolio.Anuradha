@@ -94,7 +94,7 @@ export function App() {
     };
   }, [reducedMotion]);
 
-  // GSAP ScrollTrigger for Folding Chamber + Global Scroll Progress
+  // GSAP ScrollTrigger + global scroll progress
   useEffect(() => {
     const onScroll = () => {
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -141,7 +141,7 @@ export function App() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Easter Egg: Shift + I or typing "impossible" toggles Blueprint Wireframe Mode
+  // Easter Egg: Shift + I or typing "cinema" / "impossible" toggles Wireframe Slate
   useEffect(() => {
     let buffer = '';
     const onKeyDown = (e: KeyboardEvent) => {
@@ -153,7 +153,7 @@ export function App() {
       if (target && ['INPUT', 'TEXTAREA'].includes(target.tagName)) return;
       if (e.key.length === 1) {
         buffer = (buffer + e.key.toLowerCase()).slice(-10);
-        if (buffer === 'impossible') {
+        if (buffer.endsWith('impossible') || buffer.endsWith('cinema')) {
           setBlueprintMode((prev) => !prev);
           buffer = '';
         }
@@ -185,7 +185,7 @@ export function App() {
 
   return (
     <div
-      className={`relative min-h-screen w-full bg-void text-ivory selection:bg-portal/40 selection:text-white ${
+      className={`relative min-h-screen w-full bg-[#101010] text-[#F4F0E8] selection:bg-[#C8B89A]/30 selection:text-[#F4F0E8] ${
         blueprintMode ? 'blueprint-mode' : ''
       }`}
     >
@@ -220,13 +220,17 @@ export function App() {
       />
 
       {blueprintMode && (
-        <div className="fixed bottom-4 left-4 z-50 px-3 py-1.5 rounded arch-glass border border-ether/60 font-mono text-[10px] text-ether-muted tracking-widest">
-          ESCHER BLUEPRINT MODE ACTIVE · PRESS SHIFT+I TO EXIT
+        <div className="fixed bottom-4 left-4 z-50 px-3 py-1.5 rounded-sm bg-[#101010]/90 border border-[#C8B89A]/50 font-mono text-[10px] text-[#C8B89A] tracking-widest">
+          DIRECTOR&apos;S SLATE ACTIVE · PRESS SHIFT+I TO EXIT
         </div>
       )}
 
       <main className="relative z-20 w-full flex flex-col">
-        <HeroSection onExploreWork={handleExploreWork} reducedMotion={reducedMotion} />
+        <HeroSection
+          onExploreWork={handleExploreWork}
+          introComplete={introDone}
+          reducedMotion={reducedMotion}
+        />
         <AboutSection />
         <FoldingSection
           foldProgress={effectiveFold}

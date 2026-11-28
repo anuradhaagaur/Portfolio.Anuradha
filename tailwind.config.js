@@ -5,90 +5,82 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: {
-          DEFAULT: '#050507',
-          deep: '#020204',
-          navy: '#080c17',
-          surface: '#0b0e18',
-          elevated: '#111524',
-        },
-        graphite: {
-          DEFAULT: '#141724',
-          light: '#1d2235',
-          border: '#272c42',
-        },
-        stone: {
-          DEFAULT: '#2f3247',
-          light: '#494e6b',
-          muted: '#6b728e',
-        },
-        silver: {
-          DEFAULT: '#cbd5e1',
-          muted: '#94a3b8',
-          dim: '#64748b',
-        },
-        lavender: {
-          DEFAULT: '#9d93b8',
-          light: '#c4bce0',
-          deep: '#5a5170',
-        },
-        portal: {
-          DEFAULT: '#a855f7',
-          glow: '#9333ea',
-          electric: '#c084fc',
-          deep: '#581c87',
-          core: '#e9d5ff',
-        },
-        ether: {
-          DEFAULT: '#3b82f6',
-          muted: '#60a5fa',
-          deep: '#1e3a8a',
-        },
-        gold: {
-          DEFAULT: '#d4af37',
-          light: '#e5c76b',
-          dim: '#8f7422',
+        cinema: {
+          black: '#101010',
+          deep: '#0a0a0a',
+          charcoal: '#242321',
+          surface: '#171615',
+          elevated: '#1d1c1a',
         },
         ivory: {
-          DEFAULT: '#fbf8f3',
-          warm: '#ede8df',
-          muted: '#b2aca6',
-          dim: '#7c7670',
+          DEFAULT: '#F4F0E8',
+          warm: '#EAE3D5',
+          muted: '#A5A19A',
+          dim: '#75716B',
+        },
+        champagne: {
+          DEFAULT: '#C8B89A',
+          light: '#DFD2BA',
+          dim: '#8F826A',
+        },
+        // Compatibility aliases mapped cleanly into the Cinema palette
+        void: {
+          DEFAULT: '#101010',
+          deep: '#0a0a0a',
+          navy: '#181715',
+          surface: '#171615',
+          elevated: '#242321',
+        },
+        graphite: {
+          DEFAULT: '#242321',
+          light: '#2e2c29',
+          border: '#383531',
+        },
+        silver: {
+          DEFAULT: '#F4F0E8',
+          muted: '#A5A19A',
+          dim: '#75716B',
+        },
+        lavender: {
+          DEFAULT: '#A5A19A',
+          light: '#C8B89A',
+          deep: '#4d4a45',
+        },
+        portal: {
+          DEFAULT: '#C8B89A',
+          glow: '#b5a382',
+          electric: '#C8B89A',
+          deep: '#242321',
+          core: '#F4F0E8',
+        },
+        ether: {
+          DEFAULT: '#C8B89A',
+          muted: '#C8B89A',
+          deep: '#242321',
+        },
+        gold: {
+          DEFAULT: '#C8B89A',
+          light: '#DFD2BA',
+          dim: '#8F826A',
         },
       },
       fontFamily: {
-        serif: ['Cinzel', 'Georgia', 'serif'],
-        display: ['Syne', 'sans-serif'],
+        serif: ['Cormorant Garamond', 'Cinzel', 'Georgia', 'serif'],
+        display: ['Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       letterSpacing: {
-        'ultra-wide': '0.35em',
-        monumental: '0.5em',
+        'ultra-wide': '0.32em',
+        monumental: '0.45em',
       },
       animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float-slow': 'float 6s ease-in-out infinite',
-        'spin-slow': 'spin 18s linear infinite',
-        'portal-breathe': 'portalGlow 4s ease-in-out infinite alternate',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        portalGlow: {
-          '0%': { opacity: '0.45', filter: 'drop-shadow(0 0 15px rgba(168, 85, 247, 0.3))' },
-          '100%': { opacity: '0.95', filter: 'drop-shadow(0 0 35px rgba(212, 175, 55, 0.45))' },
-        },
+        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'spin-slow': 'spin 28s linear infinite',
       },
       boxShadow: {
-        'portal-sm': '0 0 22px -6px rgba(168, 85, 247, 0.45)',
-        'portal-lg': '0 0 55px -12px rgba(147, 51, 234, 0.5)',
-        'portal-flare': '0 0 85px 8px rgba(168, 85, 247, 0.25)',
-        'gold-sm': '0 0 20px -6px rgba(212, 175, 55, 0.35)',
-        'stone-inset':
-          'inset 0 1px 1px 0 rgba(255, 255, 255, 0.06), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.8)',
+        'cinema-frame': '0 32px 90px -24px rgba(0, 0, 0, 0.85)',
+        'champagne-sm': '0 0 28px -10px rgba(200, 184, 154, 0.25)',
       },
     },
   },

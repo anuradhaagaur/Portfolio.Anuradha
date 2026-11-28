@@ -11,12 +11,12 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
 
   if (kind === 'network-graph') {
     const nodes = [
-      { id: 'FIR & Exhibits', x: 70, y: 55, r: 16, color: '#60a5fa' },
-      { id: 'Telecom Logs', x: 70, y: 165, r: 16, color: '#60a5fa' },
-      { id: 'Ingestion Core', x: 185, y: 110, r: 22, color: '#a855f7' },
-      { id: 'NLP Entity Graph', x: 305, y: 65, r: 20, color: '#c084fc' },
-      { id: 'Contradiction Matrix', x: 305, y: 160, r: 18, color: '#d4af37' },
-      { id: 'XAI Dossier', x: 425, y: 110, r: 22, color: '#e5c76b' },
+      { id: 'FIR & Exhibits', x: 70, y: 55, r: 16, color: '#A5A19A' },
+      { id: 'Telecom Logs', x: 70, y: 165, r: 16, color: '#A5A19A' },
+      { id: 'Ingestion Core', x: 185, y: 110, r: 22, color: '#C8B89A' },
+      { id: 'NLP Entity Graph', x: 305, y: 65, r: 20, color: '#F4F0E8' },
+      { id: 'Contradiction Matrix', x: 305, y: 160, r: 18, color: '#C8B89A' },
+      { id: 'XAI Dossier', x: 425, y: 110, r: 22, color: '#F4F0E8' },
     ];
     const edges = [
       [0, 2],
@@ -29,12 +29,12 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
     ];
 
     return (
-      <div className="p-4 rounded-sm bg-void/80 border border-portal/30">
+      <div className="p-4 rounded-sm bg-[#101010] border border-[#C8B89A]/25">
         <div className="flex items-center justify-between mb-2">
-          <span className="font-mono text-[10px] tracking-widest text-portal-electric uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-[#C8B89A] uppercase">
             SURAAG AI · FORENSIC RELATIONSHIP GRAPH
           </span>
-          <span className="font-mono text-[10px] text-gold-light">ACTIVE NODE: {activeNode}</span>
+          <span className="font-mono text-[10px] text-[#F4F0E8]">NODE: {activeNode}</span>
         </div>
         <svg viewBox="0 0 490 220" className="w-full h-48">
           {edges.map(([a, b], idx) => (
@@ -44,9 +44,9 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
               y1={nodes[a].y}
               x2={nodes[b].x}
               y2={nodes[b].y}
-              stroke="#a855f7"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
+              stroke="#C8B89A"
+              strokeOpacity="0.4"
+              strokeWidth="1.3"
               strokeDasharray={idx % 2 === 0 ? '4 3' : undefined}
             />
           ))}
@@ -58,15 +58,15 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
                   cx={node.x}
                   cy={node.y}
                   r={selected ? node.r + 4 : node.r}
-                  fill="#0b0e18"
+                  fill="#171615"
                   stroke={node.color}
-                  strokeWidth={selected ? 2.5 : 1.5}
+                  strokeWidth={selected ? 2.2 : 1.3}
                 />
                 <text
                   x={node.x}
                   y={node.y + node.r + 14}
                   textAnchor="middle"
-                  fill="#ede8df"
+                  fill="#F4F0E8"
                   fontSize="9"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -84,29 +84,29 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
     const conceptual = scoringNote?.conceptual ?? [];
     const implemented = scoringNote?.implemented ?? [];
     return (
-      <div className="p-4 rounded-sm bg-void/80 border border-ether/30 space-y-4">
+      <div className="p-4 rounded-sm bg-[#101010] border border-[#C8B89A]/25 space-y-4">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest text-ether-muted uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-[#C8B89A] uppercase">
             AAVRAN / PACKWISE AI · SCORING ARCHITECTURE
           </span>
-          <span className="font-mono text-[10px] text-silver-dim">13+ POLYMER MATRIX</span>
+          <span className="font-mono text-[10px] text-[#A5A19A]">13+ POLYMER MATRIX</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-3 rounded bg-void-navy/80 border border-lavender/15">
-            <span className="font-mono text-[10px] text-gold-light uppercase block mb-2">
+          <div className="p-3 rounded-sm bg-[#171615] border border-[#C8B89A]/15">
+            <span className="font-mono text-[10px] text-[#C8B89A] uppercase block mb-2">
               CONCEPTUAL FRAMEWORK (DISCUSSED)
             </span>
             <div className="space-y-2">
               {conceptual.map((item) => (
                 <div key={item.label}>
-                  <div className="flex justify-between font-mono text-[10px] text-silver mb-0.5">
+                  <div className="flex justify-between font-mono text-[10px] text-[#F4F0E8] mb-0.5">
                     <span>{item.label}</span>
                     <span>{item.value}%</span>
                   </div>
-                  <div className="h-1.5 bg-graphite rounded overflow-hidden">
+                  <div className="h-1.5 bg-[#242321] rounded overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-portal to-gold"
+                      className="h-full bg-[#C8B89A]"
                       style={{ width: `${item.value}%` }}
                     />
                   </div>
@@ -115,18 +115,18 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
             </div>
           </div>
 
-          <div className="p-3 rounded bg-void-navy/80 border border-lavender/15">
-            <span className="font-mono text-[10px] text-ether-muted uppercase block mb-2">
+          <div className="p-3 rounded-sm bg-[#171615] border border-[#C8B89A]/15">
+            <span className="font-mono text-[10px] text-[#F4F0E8] uppercase block mb-2">
               IMPLEMENTED WEIGHTS (packwise-ai)
             </span>
             <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[10px]">
               {implemented.map((item) => (
                 <div
                   key={item.label}
-                  className="flex justify-between text-silver-muted border-b border-lavender/10 pb-0.5"
+                  className="flex justify-between text-[#A5A19A] border-b border-[#242321] pb-0.5"
                 >
                   <span className="truncate pr-1">{item.label}</span>
-                  <span className="text-ivory">{item.value}%</span>
+                  <span className="text-[#F4F0E8]">{item.value}%</span>
                 </div>
               ))}
             </div>
@@ -143,37 +143,34 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
         confidence: 'HIGH SIGNAL',
         freshness: '2m ago',
         detour: '+1.4 km',
-        tone: 'text-emerald-400 border-emerald-500/30',
       },
       {
         name: 'Node Beta · Type 2',
         confidence: 'MIXED TELEMETRY',
         freshness: '38m ago',
         detour: '+0.6 km',
-        tone: 'text-gold-light border-gold/30',
       },
       {
         name: 'Node Gamma · Fast DC',
         confidence: 'STALE REPORT',
         freshness: '4h ago',
         detour: '+2.1 km',
-        tone: 'text-rose-400 border-rose-500/30',
       },
     ];
     return (
-      <div className="p-4 rounded-sm bg-void/80 border border-gold/30 space-y-3">
+      <div className="p-4 rounded-sm bg-[#101010] border border-[#C8B89A]/25 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest text-gold-light uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-[#C8B89A] uppercase">
             PITSTOP.EV · CONFIDENCE HEURISTIC MODEL (CONCEPT)
           </span>
-          <span className="font-mono text-[10px] text-silver-dim">SIMULATED DATA</span>
+          <span className="font-mono text-[10px] text-[#A5A19A]">SIMULATED</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {stations.map((s) => (
-            <div key={s.name} className={`p-3 rounded bg-void-navy border ${s.tone}`}>
-              <div className="font-mono text-[11px] font-semibold text-ivory">{s.name}</div>
-              <div className="font-mono text-[10px] mt-1">{s.confidence}</div>
-              <div className="font-mono text-[10px] text-silver-dim mt-2">
+            <div key={s.name} className="p-3 rounded-sm bg-[#171615] border border-[#C8B89A]/20">
+              <div className="font-mono text-[11px] font-medium text-[#F4F0E8]">{s.name}</div>
+              <div className="font-mono text-[10px] text-[#C8B89A] mt-1">{s.confidence}</div>
+              <div className="font-mono text-[10px] text-[#A5A19A] mt-2">
                 Feed: {s.freshness} · {s.detour}
               </div>
             </div>
@@ -192,21 +189,21 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
       'Hyperlocal Search',
     ];
     return (
-      <div className="p-4 rounded-sm bg-void/80 border border-portal/30">
+      <div className="p-4 rounded-sm bg-[#101010] border border-[#C8B89A]/25">
         <div className="flex items-center justify-between mb-3">
-          <span className="font-mono text-[10px] tracking-widest text-portal-electric uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-[#C8B89A] uppercase">
             KWIKO · VISION-TO-SKU PIPELINE (CONCEPT)
           </span>
-          <span className="font-mono text-[10px] text-silver-dim">5 STAGES</span>
+          <span className="font-mono text-[10px] text-[#A5A19A]">5 STAGES</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {steps.map((st, i) => (
             <React.Fragment key={st}>
-              <div className="px-3 py-2 rounded bg-void-navy border border-lavender/20 font-mono text-[11px] text-ivory">
-                <span className="text-gold mr-1.5">0{i + 1}</span>
+              <div className="px-3 py-2 rounded-sm bg-[#171615] border border-[#C8B89A]/20 font-mono text-[11px] text-[#F4F0E8]">
+                <span className="text-[#C8B89A] mr-1.5">0{i + 1}</span>
                 {st}
               </div>
-              {i < steps.length - 1 && <span className="text-portal-electric font-mono">&rarr;</span>}
+              {i < steps.length - 1 && <span className="text-[#C8B89A] font-mono">&rarr;</span>}
             </React.Fragment>
           ))}
         </div>
@@ -222,19 +219,19 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
       { title: 'Leaderboard Score', detail: '19/20 · Best Workflow' },
     ];
     return (
-      <div className="p-4 rounded-sm bg-void/80 border border-gold/30">
+      <div className="p-4 rounded-sm bg-[#101010] border border-[#C8B89A]/25">
         <div className="flex items-center justify-between mb-3">
-          <span className="font-mono text-[10px] tracking-widest text-gold-light uppercase">
+          <span className="font-mono text-[10px] tracking-widest text-[#C8B89A] uppercase">
             AUTOMATION CHALLENGE · WORKFLOW RECOGNITION
           </span>
-          <span className="font-mono text-[10px] text-portal-electric">1ST PLACE · 19/20</span>
+          <span className="font-mono text-[10px] text-[#F4F0E8]">1ST PLACE · 19/20</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {stages.map((st, i) => (
-            <div key={st.title} className="p-3 rounded bg-void-navy border border-gold/25 font-mono">
-              <div className="text-[9px] text-gold">NODE 0{i + 1}</div>
-              <div className="text-[11px] text-ivory font-semibold mt-0.5">{st.title}</div>
-              <div className="text-[10px] text-silver-dim mt-1">{st.detail}</div>
+            <div key={st.title} className="p-3 rounded-sm bg-[#171615] border border-[#C8B89A]/20 font-mono">
+              <div className="text-[9px] text-[#C8B89A]">NODE 0{i + 1}</div>
+              <div className="text-[11px] text-[#F4F0E8] font-medium mt-0.5">{st.title}</div>
+              <div className="text-[10px] text-[#A5A19A] mt-1">{st.detail}</div>
             </div>
           ))}
         </div>
@@ -251,21 +248,21 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
   ];
 
   return (
-    <div className="p-4 rounded-sm bg-void/80 border border-ether/30">
+    <div className="p-4 rounded-sm bg-[#101010] border border-[#C8B89A]/25">
       <div className="flex items-center justify-between mb-3">
-        <span className="font-mono text-[10px] tracking-widest text-ether-muted uppercase">
+        <span className="font-mono text-[10px] tracking-widest text-[#C8B89A] uppercase">
           TRAVELMIND.AI · N8N + SERPAPI AUTOMATION FLOW
         </span>
-        <span className="font-mono text-[10px] text-gold-light">#BuiltWithSerpApi</span>
+        <span className="font-mono text-[10px] text-[#F4F0E8]">#BuiltWithSerpApi</span>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {workflowNodes.map((n, idx) => (
           <React.Fragment key={n.label}>
-            <div className="px-3 py-2 rounded bg-void-navy border border-ether/30 font-mono">
-              <div className="text-[11px] text-ivory font-semibold">{n.label}</div>
-              <div className="text-[9px] text-ether-muted">{n.sub}</div>
+            <div className="px-3 py-2 rounded-sm bg-[#171615] border border-[#C8B89A]/20 font-mono">
+              <div className="text-[11px] text-[#F4F0E8] font-medium">{n.label}</div>
+              <div className="text-[9px] text-[#C8B89A]">{n.sub}</div>
             </div>
-            {idx < workflowNodes.length - 1 && <span className="text-gold font-mono">&rarr;</span>}
+            {idx < workflowNodes.length - 1 && <span className="text-[#C8B89A] font-mono">&rarr;</span>}
           </React.Fragment>
         ))}
       </div>

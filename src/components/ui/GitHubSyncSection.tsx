@@ -107,52 +107,44 @@ export const GitHubSyncSection: React.FC = () => {
     : 'Pending';
 
   return (
-    <section id="github-sync" className="relative w-full px-6 py-24 md:px-16">
+    <section id="github-sync" className="relative w-full px-6 py-24 md:px-14 border-t border-[#C8B89A]/15">
       <div className="max-w-7xl w-full mx-auto">
-        {/* Header & Live Sync Indicator */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="font-mono text-xs tracking-[0.25em] text-ether-muted">
-                CHAMBER 04 // LAYER 2 · AUTOMATIC GITHUB DISCOVERY
-              </span>
-              <div className="h-px w-20 bg-ether/50" />
-            </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-ivory uppercase tracking-tight">
-              LIVE REPOSITORY{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-ether-muted via-portal-electric to-gold">
-                SYNCHRONIZATION
-              </span>
+            <span className="font-mono text-[11px] tracking-[0.28em] text-[#C8B89A] uppercase block mb-2">
+              LIVE ARCHIVE // AUTOMATIC GITHUB SYNCHRONIZATION
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-[#F4F0E8] uppercase tracking-tight">
+              REPOSITORY <span className="italic text-[#C8B89A]">DISCOVERY REEL</span>
             </h2>
-            <p className="mt-3 max-w-2xl font-sans text-sm sm:text-base text-ivory-muted font-light">
-              Connected directly to{' '}
+            <p className="mt-3 max-w-2xl font-sans text-sm sm:text-base text-[#A5A19A] font-light">
+              Connected to{' '}
               <a
                 href={`https://github.com/${GITHUB_USERNAME}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ether-muted hover:underline font-mono text-xs sm:text-sm"
+                className="text-[#C8B89A] hover:underline font-mono text-xs sm:text-sm"
               >
                 github.com/{GITHUB_USERNAME}
               </a>
-              . Any new public repository pushed to GitHub is automatically discovered, classified from its README/topics, and displayed here without modifying curated Layer 1 case studies.
+              . Any new public repository is automatically fetched, classified from its README/topics, and displayed here without altering curated productions.
             </p>
           </div>
 
-          {/* Synchronization Status Pill */}
-          <div className="p-4 rounded-sm arch-glass border border-ether/30 flex flex-col sm:flex-row sm:items-center gap-3 self-start">
+          <div className="p-4 rounded-sm bg-[#171615] border border-[#C8B89A]/25 flex flex-col sm:flex-row sm:items-center gap-3 self-start">
             <div className="flex items-center gap-2.5">
               {payload?.rateLimited ? (
-                <AlertCircle className="w-4 h-4 text-gold shrink-0" />
+                <AlertCircle className="w-4 h-4 text-[#C8B89A] shrink-0" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#C8B89A] shrink-0" />
               )}
               <div className="font-mono text-xs">
-                <div className={payload?.rateLimited ? 'text-gold-light' : 'text-emerald-400'}>
+                <div className="text-[#F4F0E8]">
                   {payload?.rateLimited
                     ? 'Showing last available GitHub data.'
                     : 'GitHub synchronized'}
                 </div>
-                <div className="text-[10px] text-silver-dim">
+                <div className="text-[10px] text-[#A5A19A]">
                   Last sync: {formattedSyncTime} · {payload?.source ?? 'loading'}
                 </div>
               </div>
@@ -162,7 +154,7 @@ export const GitHubSyncSection: React.FC = () => {
               type="button"
               onClick={() => loadRepos(true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-ether/40 bg-ether/10 hover:bg-ether/20 font-mono text-[10px] tracking-wider text-ether-muted transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-[#C8B89A]/35 bg-[#242321] hover:border-[#F4F0E8] font-mono text-[10px] tracking-wider text-[#F4F0E8] transition-colors disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>{refreshing ? 'SYNCING...' : 'SYNC NOW'}</span>
@@ -170,29 +162,29 @@ export const GitHubSyncSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Real GitHub Telemetry Bar (Language Distribution & Repo Counts) */}
+        {/* Language Distribution & Configurable Filter */}
         {payload && payload.repos.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
-            <div className="lg:col-span-8 p-5 rounded-sm arch-glass border border-lavender/15">
+            <div className="lg:col-span-8 p-5 rounded-sm bg-[#171615] border border-[#C8B89A]/15">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-portal-electric" />
-                  <span className="font-mono text-xs tracking-widest text-ivory uppercase">
-                    DISCOVERED LANGUAGE DISTRIBUTION ({payload.totalPublicRepos} PUBLIC REPOS)
+                  <Activity className="w-4 h-4 text-[#C8B89A]" />
+                  <span className="font-mono text-xs tracking-widest text-[#F4F0E8] uppercase">
+                    DISCOVERED LANGUAGES ({payload.totalPublicRepos} PUBLIC REPOS)
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-silver-dim">LIVE METADATA</span>
+                <span className="font-mono text-[10px] text-[#A5A19A]">LIVE METADATA</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {languageBars.map((item) => (
-                  <div key={item.lang} className="p-2.5 rounded bg-void/60 border border-lavender/10">
-                    <div className="flex justify-between font-mono text-[11px] text-ivory mb-1">
+                  <div key={item.lang} className="p-2.5 rounded-sm bg-[#101010] border border-[#242321]">
+                    <div className="flex justify-between font-mono text-[11px] text-[#F4F0E8] mb-1">
                       <span>{item.lang}</span>
-                      <span className="text-portal-electric">{item.count}</span>
+                      <span className="text-[#C8B89A]">{item.count}</span>
                     </div>
-                    <div className="h-1 bg-graphite rounded overflow-hidden">
+                    <div className="h-1 bg-[#242321] rounded overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-ether to-portal"
+                        className="h-full bg-[#C8B89A]"
                         style={{ width: `${Math.max(12, item.pct)}%` }}
                       />
                     </div>
@@ -201,21 +193,21 @@ export const GitHubSyncSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-4 p-5 rounded-sm arch-glass border border-lavender/15 flex flex-col justify-between">
+            <div className="lg:col-span-4 p-5 rounded-sm bg-[#171615] border border-[#C8B89A]/15 flex flex-col justify-between">
               <div className="flex items-center gap-2 mb-2">
-                <Filter className="w-4 h-4 text-gold" />
-                <span className="font-mono text-xs tracking-widest text-ivory uppercase">
-                  CONFIGURABLE DISCOVERY FILTER
+                <Filter className="w-4 h-4 text-[#C8B89A]" />
+                <span className="font-mono text-xs tracking-widest text-[#F4F0E8] uppercase">
+                  DISCOVERY FILTER
                 </span>
               </div>
-              <div className="space-y-2.5 font-mono text-xs text-silver-muted">
+              <div className="space-y-2.5 font-mono text-xs text-[#A5A19A]">
                 <label className="flex items-center justify-between cursor-pointer">
                   <span>Include Forked Repositories</span>
                   <input
                     type="checkbox"
                     checked={includeForks}
                     onChange={(e) => setIncludeForks(e.target.checked)}
-                    className="accent-purple-500 w-4 h-4"
+                    className="accent-[#C8B89A] w-4 h-4"
                   />
                 </label>
                 <label className="flex items-center justify-between cursor-pointer">
@@ -224,28 +216,28 @@ export const GitHubSyncSection: React.FC = () => {
                     type="checkbox"
                     checked={includePractice}
                     onChange={(e) => setIncludePractice(e.target.checked)}
-                    className="accent-purple-500 w-4 h-4"
+                    className="accent-[#C8B89A] w-4 h-4"
                   />
                 </label>
               </div>
-              <div className="font-mono text-[10px] text-silver-dim mt-3">
-                Showing {filteredRepos.length} matching repositories · Sorted by latest update
+              <div className="font-mono text-[10px] text-[#A5A19A]/75 mt-3">
+                Showing {filteredRepos.length} repositories · Sorted by update
               </div>
             </div>
           </div>
         )}
 
-        {/* Search & Category Controls */}
+        {/* Search & Categories */}
         <div className="flex flex-col md:flex-row gap-4 mb-7">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-silver-dim absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#A5A19A] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search repositories by name, language, topic, or README..."
               aria-label="Search synced GitHub repositories"
-              className="w-full pl-10 pr-4 py-2.5 rounded-sm arch-glass text-sm text-ivory placeholder:text-silver-dim focus:outline-none focus:border-portal"
+              className="w-full pl-10 pr-4 py-2.5 rounded-sm bg-[#171615] border border-[#C8B89A]/20 text-sm text-[#F4F0E8] placeholder:text-[#A5A19A]/60 focus:outline-none focus:border-[#C8B89A]"
             />
           </div>
 
@@ -257,8 +249,8 @@ export const GitHubSyncSection: React.FC = () => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-sm font-mono text-[10px] tracking-wider border transition-colors ${
                   selectedCategory === cat
-                    ? 'border-portal bg-portal/20 text-portal-core'
-                    : 'border-lavender/15 bg-void/50 text-silver-muted hover:text-ivory'
+                    ? 'border-[#C8B89A] bg-[#242321] text-[#F4F0E8]'
+                    : 'border-[#242321] bg-[#171615] text-[#A5A19A] hover:text-[#F4F0E8]'
                 }`}
               >
                 {cat}
@@ -267,16 +259,16 @@ export const GitHubSyncSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Loading / Empty / Repository Grid */}
+        {/* Loading / Empty / Repo Cards */}
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-56 rounded-sm arch-glass animate-pulse p-6" />
+              <div key={n} className="h-56 rounded-sm bg-[#171615] animate-pulse p-6" />
             ))}
           </div>
         ) : pageRepos.length === 0 ? (
-          <div className="p-10 rounded-sm arch-glass text-center">
-            <p className="font-mono text-sm text-silver-muted">
+          <div className="p-10 rounded-sm bg-[#171615] border border-[#C8B89A]/15 text-center">
+            <p className="font-mono text-sm text-[#A5A19A]">
               No repositories matched your current filters. Try clearing the search or toggling forks.
             </p>
           </div>
@@ -285,16 +277,16 @@ export const GitHubSyncSection: React.FC = () => {
             {pageRepos.map((repo) => (
               <article
                 key={repo.id}
-                className="rounded-sm arch-glass arch-glass-hover p-6 flex flex-col justify-between"
+                className="rounded-sm bg-[#171615] border border-[#C8B89A]/18 hover:border-[#C8B89A]/45 transition-colors p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2 py-0.5 rounded bg-ether/10 border border-ether/30 font-mono text-[10px] text-ether-muted">
+                    <span className="px-2 py-0.5 rounded-sm bg-[#242321] border border-[#C8B89A]/25 font-mono text-[10px] text-[#C8B89A]">
                       {repo.category}
                     </span>
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-silver-dim">
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#A5A19A]">
                       {repo.fork && (
-                        <span className="inline-flex items-center gap-1 text-lavender">
+                        <span className="inline-flex items-center gap-1 text-[#C8B89A]">
                           <GitFork className="w-3 h-3" /> FORK
                         </span>
                       )}
@@ -302,11 +294,11 @@ export const GitHubSyncSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <h3 className="font-serif text-xl font-bold text-ivory tracking-tight mb-1.5">
+                  <h3 className="font-serif text-2xl font-normal text-[#F4F0E8] tracking-tight mb-1.5">
                     {repo.name}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-ivory-muted font-light leading-relaxed mb-4 line-clamp-3">
+                  <p className="text-xs sm:text-sm text-[#A5A19A] font-light leading-relaxed mb-4 line-clamp-3">
                     {repo.description || repo.readmeExcerpt || 'Public GitHub repository discovered via REST API.'}
                   </p>
 
@@ -315,7 +307,7 @@ export const GitHubSyncSection: React.FC = () => {
                       {repo.topics.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-0.5 rounded bg-void/70 border border-lavender/15 font-mono text-[10px] text-silver"
+                          className="px-2 py-0.5 rounded-sm bg-[#101010] border border-[#242321] font-mono text-[10px] text-[#A5A19A]"
                         >
                           #{t}
                         </span>
@@ -324,16 +316,16 @@ export const GitHubSyncSection: React.FC = () => {
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-lavender/15 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-3 font-mono text-[11px] text-silver-muted">
+                <div className="pt-4 border-t border-[#242321] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-3 font-mono text-[11px] text-[#A5A19A]">
                     {repo.language && (
-                      <span className="inline-flex items-center gap-1.5 text-ivory">
-                        <span className="w-2 h-2 rounded-full bg-portal-electric" />
+                      <span className="inline-flex items-center gap-1.5 text-[#F4F0E8]">
+                        <span className="w-2 h-2 rounded-full bg-[#C8B89A]" />
                         {repo.language}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1">
-                      <Star className="w-3 h-3 text-gold" /> {repo.stars}
+                      <Star className="w-3 h-3 text-[#C8B89A]" /> {repo.stars}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <GitBranch className="w-3 h-3" /> {repo.defaultBranch}
@@ -346,7 +338,7 @@ export const GitHubSyncSection: React.FC = () => {
                         href={repo.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[10px] text-gold-light hover:underline inline-flex items-center gap-1"
+                        className="font-mono text-[10px] text-[#C8B89A] hover:underline inline-flex items-center gap-1"
                       >
                         DEMO <ExternalLink className="w-3 h-3" />
                       </a>
@@ -355,7 +347,7 @@ export const GitHubSyncSection: React.FC = () => {
                       href={repo.htmlUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-[10px] text-portal-electric hover:underline inline-flex items-center gap-1"
+                      className="font-mono text-[10px] text-[#F4F0E8] hover:underline inline-flex items-center gap-1"
                     >
                       REPO <ExternalLink className="w-3 h-3" />
                     </a>
@@ -366,25 +358,24 @@ export const GitHubSyncSection: React.FC = () => {
           </div>
         )}
 
-        {/* Pagination for 10 / 50 / 100+ Repositories */}
         {totalPages > 1 && (
           <div className="mt-8 flex items-center justify-center gap-4 font-mono text-xs">
             <button
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded arch-glass text-silver hover:text-ivory disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#171615] border border-[#C8B89A]/20 text-[#A5A19A] hover:text-[#F4F0E8] disabled:opacity-40"
             >
               <ChevronLeft className="w-4 h-4" /> PREV
             </button>
-            <span className="text-silver-muted">
-              PAGE {safePage} / {totalPages}
+            <span className="text-[#A5A19A]">
+              REEL {safePage} / {totalPages}
             </span>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded arch-glass text-silver hover:text-ivory disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#171615] border border-[#C8B89A]/20 text-[#A5A19A] hover:text-[#F4F0E8] disabled:opacity-40"
             >
               NEXT <ChevronRight className="w-4 h-4" />
             </button>
