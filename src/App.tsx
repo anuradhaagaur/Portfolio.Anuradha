@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ImpossibleSpaceCanvas } from './components/canvas/ImpossibleSpaceCanvas';
+import { CelestialCore } from './components/canvas/CelestialCore';
 import { FallbackCanvas } from './components/canvas/FallbackCanvas';
 import { IntroLoader } from './components/ui/IntroLoader';
 import { CustomCursor } from './components/ui/CustomCursor';
@@ -246,6 +247,21 @@ export function App() {
         reducedMotion={reducedMotion}
       />
 
+      {!explorerMode && currentChamber !== 'hero' && (
+        <CelestialCore
+          variant="docked"
+          currentChamber={currentChamber}
+          hasWebGL={hasWebGL}
+          reducedMotion={reducedMotion}
+          onNavigateSection={(sectionId) => {
+            const target = document.getElementById(sectionId);
+            if (target) {
+              target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+          }}
+        />
+      )}
+
       {blueprintMode && (
         <div className="fixed bottom-4 left-4 z-50 px-3 py-1.5 rounded-sm bg-[#060913]/90 border border-[#C8B89A]/50 font-mono text-[10px] text-[#C8B89A] tracking-widest">
           ORBITAL WIREFRAME ACTIVE · PRESS SHIFT+I TO EXIT
@@ -262,6 +278,14 @@ export function App() {
           onOpenSolarExplorer={() => setExplorerMode(true)}
           introComplete={introDone}
           reducedMotion={reducedMotion}
+          currentChamber={currentChamber}
+          hasWebGL={hasWebGL}
+          onNavigateSection={(sectionId) => {
+            const target = document.getElementById(sectionId);
+            if (target) {
+              target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+          }}
         />
         <AboutSection />
         <FoldingSection

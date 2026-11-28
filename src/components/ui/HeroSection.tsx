@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Compass, Download, Github, Globe2, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, Github, Globe2, Mail } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
+import { CelestialCore } from '../canvas/CelestialCore';
 import { Magnetic } from './Magnetic';
 
 interface HeroSectionProps {
@@ -9,6 +10,9 @@ interface HeroSectionProps {
   onOpenSolarExplorer?: () => void;
   introComplete?: boolean;
   reducedMotion?: boolean;
+  currentChamber?: string;
+  hasWebGL?: boolean;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -16,6 +20,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenSolarExplorer,
   introComplete = true,
   reducedMotion = false,
+  currentChamber = 'hero',
+  hasWebGL = true,
+  onNavigateSection,
 }) => {
   const animateReveal = introComplete || reducedMotion;
 
@@ -145,18 +152,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </motion.div>
         </div>
 
-        {/* Right: Transparent Cosmic Aperture Framing the Live 3D Solar System */}
-        <div className="lg:col-span-4 hidden lg:flex flex-col items-center justify-center pointer-events-none">
-          <div className="relative w-72 h-72 rounded-full border border-[#C8B89A]/25 flex flex-col items-center justify-center p-6 text-center">
-            <div className="absolute inset-3 rounded-full border border-dashed border-[#C8B89A]/20 animate-spin-slow" />
-            <Compass className="w-5 h-5 text-[#C8B89A] mb-2" />
-            <span className="font-mono text-[10px] tracking-[0.24em] text-[#C8B89A] uppercase">
-              LIVE 3D ORRERY
-            </span>
-            <p className="font-sans text-xs text-[#A5A19A] mt-2 leading-relaxed">
-              8 planets &amp; 2 moons orbiting the central star. Drag empty space or select Orbit Solar System.
-            </p>
-          </div>
+        {/* Right: Interactive 3D Celestial Core Astrolabe */}
+        <div className="lg:col-span-4 flex flex-col items-center justify-center mt-6 lg:mt-0 pointer-events-auto">
+          <CelestialCore
+            variant="hero"
+            currentChamber={currentChamber}
+            reducedMotion={reducedMotion}
+            hasWebGL={hasWebGL}
+            onNavigateSection={onNavigateSection}
+          />
         </div>
       </div>
 
