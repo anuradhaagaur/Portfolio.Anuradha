@@ -1,0 +1,46 @@
+name: Sync GitHub Repositories
+
+on:
+  schedule:
+    # Runs automatically every 6 hours to discover new public repositories
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/sync-github.mjs'
+      - '.github/workflows/sync-github.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run GitHub repository synchronization
+        env:
+          GITHUB_USERNAME: anuradhaagaur
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github.mjs
+
+      - name: Commit updated repository snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain public/data/github-sync.json)" ]; then
+            git add public/data/github-sync.json
+            git commit -m "chore(sync): update GitHub repository snapshot"
+            git push
+          else
+            echo "No repository metadata changes detected."
+          fi
