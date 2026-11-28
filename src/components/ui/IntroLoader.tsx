@@ -72,9 +72,9 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete, reducedMot
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.14em] text-[#F4F0E8] uppercase"
+                className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[0.14em] text-[#F4F0E8] uppercase"
               >
-                ANURADHA
+                ANURADHA GAUR
               </motion.h1>
             </div>
 

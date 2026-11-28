@@ -45,6 +45,7 @@ export interface CuratedProject {
   visualKind: ProjectVisualKind;
   accentHex: string;
   secondaryHex: string;
+  posterImage: string;
   evidenceImage?: string;
   evidenceCaption?: string;
   scoringNote?: {

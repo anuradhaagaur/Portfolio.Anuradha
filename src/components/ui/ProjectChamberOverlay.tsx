@@ -127,32 +127,24 @@ export const ProjectChamberOverlay: React.FC<ProjectChamberOverlayProps> = ({
             </p>
           </div>
 
-          {/* Visual Plate + Evidence Image */}
-          <div
-            className={`mt-6 grid grid-cols-1 ${
-              project.evidenceImage ? 'lg:grid-cols-12' : ''
-            } gap-5 items-stretch`}
-          >
-            <div className={project.evidenceImage ? 'lg:col-span-7' : ''}>
+          {/* Visual Plate + Poster / Evidence Image */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-7">
               <ProjectVisual kind={project.visualKind} scoringNote={project.scoringNote} />
             </div>
 
-            {project.evidenceImage && (
-              <div className="lg:col-span-5 rounded-sm bg-[#101010] border border-[#C8B89A]/25 overflow-hidden flex flex-col justify-between">
-                <div className="p-2 flex-1 flex items-center justify-center bg-[#0a0a0a]">
-                  <img
-                    src={project.evidenceImage}
-                    alt={project.evidenceCaption || project.title}
-                    className="max-h-52 w-auto object-contain rounded-sm"
-                  />
-                </div>
-                {project.evidenceCaption && (
-                  <div className="px-3 py-2 font-mono text-[10px] text-[#A5A19A] border-t border-[#242321]">
-                    {project.evidenceCaption}
-                  </div>
-                )}
+            <div className="lg:col-span-5 rounded-sm bg-[#060913] border border-[#C8B89A]/25 overflow-hidden flex flex-col justify-between">
+              <div className="p-2 flex-1 flex items-center justify-center bg-[#060913]">
+                <img
+                  src={project.evidenceImage || project.posterImage}
+                  alt={project.evidenceCaption || `${project.title} visual illustration`}
+                  className="max-h-56 w-full object-contain rounded-sm"
+                />
               </div>
-            )}
+              <div className="px-3 py-2 font-mono text-[10px] text-[#A5A19A] border-t border-[#242321]">
+                {project.evidenceCaption || `${project.title} — Editorial Concept Illustration`}
+              </div>
+            </div>
           </div>
 
           {/* Problem & Solution */}

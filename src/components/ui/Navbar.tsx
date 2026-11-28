@@ -43,8 +43,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="pointer-events-auto group flex items-center gap-3 px-3.5 py-2 rounded-full bg-[#101010]/75 backdrop-blur-md border border-[#C8B89A]/20 hover:border-[#C8B89A]/50 transition-colors focus:outline-none"
           aria-label="Home — The Cinema Universe"
         >
-          <span className="font-serif text-sm tracking-[0.2em] text-[#F4F0E8] font-medium">
-            ANURADHA
+          <span className="font-serif text-sm tracking-[0.18em] text-[#F4F0E8] font-medium">
+            ANURADHA GAUR
           </span>
           <span className="hidden sm:inline font-mono text-[9px] tracking-[0.22em] text-[#C8B89A] uppercase">
             // CINEMA UNIVERSE

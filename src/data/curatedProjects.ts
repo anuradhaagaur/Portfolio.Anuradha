@@ -45,6 +45,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     visualKind: 'network-graph',
     accentHex: '#C8B89A',
     secondaryHex: '#8F826A',
+    posterImage: '/assets/projects/suraag-ai.jpg',
     evidenceImage: '/assets/certificates/nst-vanguards.jpg',
     evidenceCaption: 'NST Vanguards Winners Graphic — 3rd Place: Team SYNDICATE IX',
   },
@@ -84,6 +85,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     visualKind: 'packaging-matrix',
     accentHex: '#A5A19A',
     secondaryHex: '#C8B89A',
+    posterImage: '/assets/projects/aavran-ai.jpg',
     scoringNote: {
       conceptual: [
         { label: 'Technical Suitability', value: 50 },
@@ -129,6 +131,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     visualKind: 'ev-confidence',
     accentHex: '#DFD2BA',
     secondaryHex: '#8F826A',
+    posterImage: '/assets/projects/pitstop-ev.jpg',
   },
   {
     id: 'kwiko',
@@ -155,6 +158,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     visualKind: 'vision-catalogue',
     accentHex: '#C8B89A',
     secondaryHex: '#A5A19A',
+    posterImage: '/assets/projects/kwiko.jpg',
   },
   {
     id: 'travelmind-ai',
@@ -184,6 +188,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     visualKind: 'n8n-workflow',
     accentHex: '#C8B89A',
     secondaryHex: '#EAE3D5',
+    posterImage: '/assets/projects/travelmind-ai.jpg',
     evidenceImage: '/assets/certificates/serpapi-feature.jpg',
     evidenceCaption: 'SerpApi Official Feature Graphic — #BuiltWithSerpApi Showcase',
   },
@@ -219,6 +224,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     visualKind: 'archon-automation',
     accentHex: '#DFD2BA',
     secondaryHex: '#C8B89A',
+    posterImage: '/assets/projects/project-archon.jpg',
     evidenceImage: '/assets/certificates/nst-automation-leaderboard.jpg',
     evidenceCaption: 'Official NST Automation Leaderboard — 1st Place (19/20) & Best Workflow',
   },

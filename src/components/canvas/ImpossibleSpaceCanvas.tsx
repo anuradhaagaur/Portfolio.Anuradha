@@ -137,7 +137,7 @@ export const ImpossibleSpaceCanvas: React.FC<ImpossibleSpaceCanvasProps> = ({
     const sunMesh = new THREE.Mesh(sunGeo, sunMat);
     sunMesh.userData = {
       bodyId: 'sun',
-      name: 'ANURADHA · CENTRAL STAR',
+      name: 'ANURADHA GAUR · CENTRAL STAR',
       roleLabel: 'OPENING SCENE · CORE IDENTITY',
       description: 'Creative Developer · B.Tech CSE · Technology × Creativity',
       targetSection: 'hero' as ChamberId,

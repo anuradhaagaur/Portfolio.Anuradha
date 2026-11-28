@@ -10,83 +10,39 @@ interface ProjectsSectionProps {
   onSelectProject: (project: CuratedProject) => void;
 }
 
-const PosterArtwork: React.FC<{ project: CuratedProject }> = ({ project }) => {
-  if (project.evidenceImage) {
-    return (
-      <div className="relative w-full h-full min-h-[260px] bg-[#101010] flex items-center justify-center p-4 overflow-hidden">
-        <img
-          src={project.evidenceImage}
-          alt={project.evidenceCaption || project.title}
-          loading="lazy"
-          className="max-h-64 w-auto object-contain rounded-sm transition-transform duration-700 group-hover:scale-[1.03]"
-        />
-        <span className="absolute top-3 left-3 font-mono text-[9px] tracking-[0.24em] text-[#C8B89A] bg-[#101010]/85 px-2.5 py-1 border border-[#C8B89A]/25 uppercase">
-          PRODUCTION STILL · {project.chamberNumber}
-        </span>
-      </div>
-    );
-  }
-
-  if (project.visualKind === 'packaging-matrix') {
-    return (
-      <div className="relative w-full h-full min-h-[260px] bg-[#151413] flex items-center justify-center p-6 overflow-hidden">
-        <svg viewBox="0 0 360 220" className="w-full max-w-[320px] opacity-90">
-          <polygon
-            points="180,20 265,68 265,152 180,200 95,152 95,68"
-            fill="none"
-            stroke="#C8B89A"
-            strokeWidth="1.2"
-          />
-          <polygon
-            points="180,46 240,80 240,140 180,174 120,140 120,80"
-            fill="none"
-            stroke="#A5A19A"
-            strokeWidth="1"
-            strokeDasharray="4 4"
-          />
-          <circle cx="180" cy="110" r="24" fill="none" stroke="#F4F0E8" strokeWidth="1" />
-          <text
-            x="180"
-            y="114"
-            textAnchor="middle"
-            fill="#F4F0E8"
-            fontSize="9"
-            fontFamily="JetBrains Mono, monospace"
-          >
-            OTR · WVTR
-          </text>
-        </svg>
-        <span className="absolute bottom-3 left-4 font-mono text-[9px] tracking-[0.24em] text-[#A5A19A] uppercase">
-          13+ POLYMER DECISION ENGINE · PACKWISE-AI
-        </span>
-      </div>
-    );
-  }
-
-  if (project.visualKind === 'ev-confidence') {
-    return (
-      <div className="relative w-full h-full min-h-[260px] bg-[#141312] flex items-center justify-center p-6 overflow-hidden">
-        <svg viewBox="0 0 360 220" className="w-full max-w-[320px] opacity-90">
-          <circle cx="180" cy="110" r="76" fill="none" stroke="#C8B89A" strokeOpacity="0.45" strokeDasharray="6 5" />
-          <circle cx="180" cy="110" r="52" fill="none" stroke="#F4F0E8" strokeOpacity="0.3" />
-          <path d="M186 68 L156 114 H180 L174 152 L204 106 H180 Z" fill="none" stroke="#C8B89A" strokeWidth="1.6" />
-        </svg>
-        <span className="absolute bottom-3 left-4 font-mono text-[9px] tracking-[0.24em] text-[#A5A19A] uppercase">
-          CONFIDENCE-WEIGHTED TELEMETRY CONCEPT
-        </span>
-      </div>
-    );
-  }
-
+const PosterArtwork: React.FC<{ project: CuratedProject; onOpen: () => void }> = ({
+  project,
+  onOpen,
+}) => {
   return (
-    <div className="relative w-full h-full min-h-[260px] bg-[#151413] flex items-center justify-center p-6 overflow-hidden">
-      <svg viewBox="0 0 360 220" className="w-full max-w-[320px] opacity-90">
-        <rect x="65" y="45" width="230" height="130" fill="none" stroke="#C8B89A" strokeOpacity="0.45" />
-        <rect x="95" y="65" width="170" height="90" fill="none" stroke="#A5A19A" strokeDasharray="4 4" />
-        <circle cx="180" cy="110" r="22" fill="none" stroke="#F4F0E8" strokeWidth="1.2" />
-      </svg>
-      <span className="absolute bottom-3 left-4 font-mono text-[9px] tracking-[0.24em] text-[#A5A19A] uppercase">
-        VISION-TO-SKU PIPELINE CONCEPT
+    <div
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="relative w-full h-full min-h-[280px] bg-[#060913] overflow-hidden cursor-pointer group/poster"
+    >
+      <img
+        src={project.posterImage}
+        alt={`${project.title} — ${project.category} concept poster`}
+        loading="lazy"
+        className="w-full h-full object-cover transition-transform duration-700 group-hover/poster:scale-[1.04]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-[#060913]/30 pointer-events-none"
+      />
+      <span className="absolute top-3.5 left-3.5 font-mono text-[9px] tracking-[0.24em] text-[#C8B89A] bg-[#060913]/85 px-2.5 py-1 border border-[#C8B89A]/30 uppercase">
+        PRODUCTION {project.chamberNumber}
+      </span>
+      <span className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[9px] tracking-[0.22em] text-[#F4F0E8]/90 uppercase">
+        <span>{project.category}</span>
+        <span className="text-[#C8B89A]">OPEN DOSSIER &rarr;</span>
       </span>
     </div>
   );
@@ -105,7 +61,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
   return (
     <section id="projects" className="relative min-h-screen w-full px-6 py-28 md:px-14">
       <div className="max-w-7xl w-full mx-auto">
-        {/* Chapter Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <span className="font-mono text-[11px] tracking-[0.3em] text-[#C8B89A] uppercase block mb-3">
@@ -116,7 +71,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               <span className="italic text-[#C8B89A]">FEATURED PRODUCTIONS</span>
             </h2>
             <p className="mt-4 max-w-2xl font-sans text-sm sm:text-base text-[#A5A19A] font-light">
-              Each project is staged like a distinct film inside the same universe—complete with problem framing, system architecture, verified links, and individual contributions.
+              Each project is staged like a distinct film inside Anuradha Gaur&apos;s universe—complete with visual art direction, problem framing, system architecture, verified links, and individual contributions.
             </p>
           </div>
 
@@ -176,8 +131,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 onMouseEnter={() => setActiveId(project.id)}
               >
                 <TiltFrame maxTilt={2.5} glowColor="rgba(200, 184, 154, 0.12)">
-                  <article className="group rounded-sm bg-[#171615]/95 border border-[#C8B89A]/20 hover:border-[#C8B89A]/50 transition-colors overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-cinema-frame">
-                    {/* Visual Poster Pane */}
+                  <article className="group rounded-sm arch-glass border border-[#C8B89A]/20 hover:border-[#C8B89A]/50 transition-colors overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-cinema-frame">
                     <div
                       className={`lg:col-span-5 border-b lg:border-b-0 ${
                         reverseOrder
@@ -185,10 +139,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                           : 'lg:order-1 lg:border-r border-[#C8B89A]/15'
                       }`}
                     >
-                      <PosterArtwork project={project} />
+                      <PosterArtwork project={project} onOpen={() => onSelectProject(project)} />
                     </div>
 
-                    {/* Editorial Billing & Synopsis Pane */}
                     <div
                       className={`lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between ${
                         reverseOrder ? 'lg:order-1' : 'lg:order-2'
@@ -217,7 +170,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                           {project.solution}
                         </p>
 
-                        <p className="font-sans text-xs sm:text-sm text-[#F4F0E8]/80 font-light leading-relaxed p-3.5 rounded-sm bg-[#101010]/70 border-l-2 border-[#C8B89A] mb-5">
+                        <p className="font-sans text-xs sm:text-sm text-[#F4F0E8]/80 font-light leading-relaxed p-3.5 rounded-sm bg-[#060913]/70 border-l-2 border-[#C8B89A] mb-5">
                           <strong className="font-mono text-[10px] uppercase tracking-wider text-[#C8B89A] mr-2">
                             CONTRIBUTION:
                           </strong>
