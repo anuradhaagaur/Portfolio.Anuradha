@@ -15,6 +15,7 @@ export type ProjectImplementationStatus =
   | 'Deployed Application'
   | 'Team Hackathon Prototype'
   | 'Automation Showcase + Frontend Prototype'
+  | 'Automation Challenge Recognition'
   | 'Concept Prototype';
 
 export type ProjectVisualKind =
@@ -22,7 +23,8 @@ export type ProjectVisualKind =
   | 'packaging-matrix'
   | 'ev-confidence'
   | 'vision-catalogue'
-  | 'n8n-workflow';
+  | 'n8n-workflow'
+  | 'archon-automation';
 
 export interface CuratedProject {
   id: string;
@@ -42,6 +44,9 @@ export interface CuratedProject {
   recognition?: string[];
   visualKind: ProjectVisualKind;
   accentHex: string;
+  secondaryHex: string;
+  evidenceImage?: string;
+  evidenceCaption?: string;
   scoringNote?: {
     conceptual?: { label: string; value: number }[];
     implemented?: { label: string; value: number }[];
@@ -115,6 +120,8 @@ export interface AchievementItem {
   certificateAsset?: string;
   certificateCaption?: string;
   projectRef?: string;
+  collectionGroup?: 'worldquant';
+  tier?: 'gold' | 'silver' | 'bronze' | 'violet' | 'ether';
 }
 
 export interface EducationStage {

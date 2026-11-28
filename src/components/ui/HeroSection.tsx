@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ChevronDown, Download, Github, Mail, Sparkles } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
+import { Magnetic } from './Magnetic';
 
 interface HeroSectionProps {
   onExploreWork: () => void;
@@ -46,7 +47,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <h1 className="font-serif text-5xl sm:text-7xl md:text-8xl xl:text-[7.2rem] font-bold tracking-tight uppercase leading-[0.88] text-ivory drop-shadow-[0_14px_40px_rgba(0,0,0,0.95)]">
-              <span className="block">ANURADHA</span>
+              <span className="block transition-transform duration-500 hover:translate-x-1">
+                ANURADHA
+              </span>
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-ivory via-portal-electric to-gold">
                 GAUR
               </span>
@@ -60,48 +63,52 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {PROFILE.heroDescription}
             </p>
 
-            {/* Primary Actions */}
+            {/* Primary Magnetic Actions */}
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={onExploreWork}
-                data-magnetic
-                className="group px-6 py-3.5 rounded-sm border border-portal/70 bg-portal/15 hover:bg-portal hover:text-void font-mono text-xs tracking-widest text-portal-core font-semibold transition-all duration-300 inline-flex items-center gap-2.5 shadow-portal-sm"
-              >
-                <span>EXPLORE MY WORK</span>
-                <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </button>
+              <Magnetic>
+                <button
+                  type="button"
+                  onClick={onExploreWork}
+                  className="group px-6 py-3.5 rounded-sm border border-portal/70 bg-portal/15 hover:bg-portal hover:text-void font-mono text-xs tracking-widest text-portal-core font-semibold transition-all duration-300 inline-flex items-center gap-2.5 shadow-portal-sm"
+                >
+                  <span>EXPLORE MY WORK</span>
+                  <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                </button>
+              </Magnetic>
 
-              <a
-                href={PROFILE.contact.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="px-5 py-3.5 rounded-sm border border-silver/25 bg-void-navy/70 hover:border-ether-muted hover:text-ivory font-mono text-xs tracking-widest text-silver inline-flex items-center gap-2.5 transition-all"
-              >
-                <Github className="w-4 h-4 text-ether-muted" />
-                <span>VIEW GITHUB</span>
-              </a>
+              <Magnetic>
+                <a
+                  href={PROFILE.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3.5 rounded-sm border border-silver/25 bg-void-navy/70 hover:border-ether-muted hover:text-ivory font-mono text-xs tracking-widest text-silver inline-flex items-center gap-2.5 transition-all"
+                >
+                  <Github className="w-4 h-4 text-ether-muted" />
+                  <span>VIEW GITHUB</span>
+                </a>
+              </Magnetic>
 
-              <a
-                href="#contact"
-                data-magnetic
-                className="px-5 py-3.5 rounded-sm border border-gold/35 bg-void-navy/60 hover:border-gold hover:bg-gold/10 font-mono text-xs tracking-widest text-gold-light inline-flex items-center gap-2.5 transition-all"
-              >
-                <Mail className="w-4 h-4" />
-                <span>CONNECT WITH ME</span>
-              </a>
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="px-5 py-3.5 rounded-sm border border-gold/35 bg-void-navy/60 hover:border-gold hover:bg-gold/10 font-mono text-xs tracking-widest text-gold-light inline-flex items-center gap-2.5 transition-all"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>CONNECT WITH ME</span>
+                </a>
+              </Magnetic>
 
               {PROFILE.resumeAvailable && (
-                <a
-                  href={PROFILE.resumePath}
-                  download
-                  data-magnetic
-                  className="px-5 py-3.5 rounded-sm border border-lavender/30 bg-graphite/60 hover:border-ivory font-mono text-xs tracking-widest text-ivory inline-flex items-center gap-2.5 transition-all"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>DOWNLOAD RESUME</span>
-                </a>
+                <Magnetic>
+                  <a
+                    href={PROFILE.resumePath}
+                    download
+                    className="px-5 py-3.5 rounded-sm border border-lavender/30 bg-graphite/60 hover:border-ivory font-mono text-xs tracking-widest text-ivory inline-flex items-center gap-2.5 transition-all"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>DOWNLOAD RESUME</span>
+                  </a>
+                </Magnetic>
               )}
             </div>
           </div>
@@ -139,7 +146,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <span>SCROLL TO NAVIGATE THE ARCHITECTURE</span>
         </a>
         <span className="font-mono text-[10px] tracking-widest text-silver-dim">
-          TIP: PRESS SHIFT + I FOR BLUEPRINT WIREFRAME
+          PRESS SHIFT + I FOR BLUEPRINT WIREFRAME
         </span>
       </div>
     </section>

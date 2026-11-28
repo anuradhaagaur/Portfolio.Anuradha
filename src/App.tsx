@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ImpossibleSpaceCanvas } from './components/canvas/ImpossibleSpaceCanvas';
 import { FallbackCanvas } from './components/canvas/FallbackCanvas';
 import { IntroLoader } from './components/ui/IntroLoader';
@@ -16,7 +19,10 @@ import { AchievementsSection } from './components/ui/AchievementsSection';
 import { EducationSection } from './components/ui/EducationSection';
 import { BeyondCodeSection } from './components/ui/BeyondCodeSection';
 import { ContactSection } from './components/ui/ContactSection';
+import { CURATED_PROJECTS } from './data/curatedProjects';
 import type { ChamberId, CuratedProject } from './types/portfolio';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function detectWebGL(): boolean {
   try {
@@ -64,25 +70,53 @@ export function App() {
     setHasWebGL(detectWebGL());
   }, []);
 
-  // Scroll-driven Origami Fold & global scroll progress
+  // Smooth scrolling with Lenis + GSAP ScrollTrigger sync
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, [reducedMotion]);
+
+  // GSAP ScrollTrigger for Folding Chamber + Global Scroll Progress
   useEffect(() => {
     const onScroll = () => {
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setScrollRatio(Math.min(1, Math.max(0, window.scrollY / docHeight)));
-
-      const foldEl = document.getElementById('fold');
-      if (foldEl) {
-        const rect = foldEl.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // Map fold section transit [top at vh -> top at -0.2*vh] to [0..1]
-        const raw = (vh - rect.top) / (vh * 1.15);
-        setScrollFold(Math.min(1, Math.max(0, raw)));
-      }
     };
-
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+
+    const trigger = ScrollTrigger.create({
+      trigger: '#fold',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true,
+      onUpdate: (self) => {
+        setScrollFold(self.progress);
+      },
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      trigger.kill();
+    };
   }, []);
 
   // Active Chamber Observer
@@ -99,7 +133,7 @@ export function App() {
             }
           });
         },
-        { threshold: 0.28 }
+        { threshold: 0.25 }
       );
       obs.observe(el);
       observers.push(obs);
@@ -107,7 +141,7 @@ export function App() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Subtle Easter Egg: Shift + I or typing "impossible" toggles Blueprint Wireframe Mode
+  // Easter Egg: Shift + I or typing "impossible" toggles Blueprint Wireframe Mode
   useEffect(() => {
     let buffer = '';
     const onKeyDown = (e: KeyboardEvent) => {
@@ -138,6 +172,17 @@ export function App() {
     }
   };
 
+  const handleNavigateProject = (direction: 'prev' | 'next') => {
+    if (!selectedProject) return;
+    const idx = CURATED_PROJECTS.findIndex((p) => p.id === selectedProject.id);
+    if (idx === -1) return;
+    const nextIdx =
+      direction === 'next'
+        ? (idx + 1) % CURATED_PROJECTS.length
+        : (idx - 1 + CURATED_PROJECTS.length) % CURATED_PROJECTS.length;
+    setSelectedProject(CURATED_PROJECTS[nextIdx]);
+  };
+
   return (
     <div
       className={`relative min-h-screen w-full bg-void text-ivory selection:bg-portal/40 selection:text-white ${
@@ -158,6 +203,7 @@ export function App() {
           currentChamber={currentChamber}
           foldProgress={effectiveFold}
           scrollRatio={scrollRatio}
+          introActive={!introDone}
           blueprintMode={blueprintMode}
           reducedMotion={reducedMotion}
         />
@@ -199,6 +245,7 @@ export function App() {
       <ProjectChamberOverlay
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onNavigate={handleNavigateProject}
       />
     </div>
   );

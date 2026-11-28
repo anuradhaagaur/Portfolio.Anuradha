@@ -44,6 +44,9 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     ],
     visualKind: 'network-graph',
     accentHex: '#a855f7',
+    secondaryHex: '#60a5fa',
+    evidenceImage: '/assets/certificates/nst-vanguards.jpg',
+    evidenceCaption: 'NST Vanguards Winners Graphic — 3rd Place: Team SYNDICATE IX',
   },
   {
     id: 'aavran-ai',
@@ -80,6 +83,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     liveUrl: 'https://packwise-ai-hazel.vercel.app',
     visualKind: 'packaging-matrix',
     accentHex: '#60a5fa',
+    secondaryHex: '#34d399',
     scoringNote: {
       conceptual: [
         { label: 'Technical Suitability', value: 50 },
@@ -124,6 +128,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     techStack: ['Decision Modeling', 'Confidence Heuristics', 'Geospatial UX Concept', 'TypeScript Architecture'],
     visualKind: 'ev-confidence',
     accentHex: '#d4af37',
+    secondaryHex: '#fbbf24',
   },
   {
     id: 'kwiko',
@@ -149,6 +154,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     techStack: ['Vision AI Concepts', 'OCR Pipeline Design', 'Hyperlocal Commerce UX', 'Product Strategy'],
     visualKind: 'vision-catalogue',
     accentHex: '#c084fc',
+    secondaryHex: '#f472b6',
   },
   {
     id: 'travelmind-ai',
@@ -177,5 +183,43 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     recognition: ['Featured in #BuiltWithSerpApi Showcase'],
     visualKind: 'n8n-workflow',
     accentHex: '#3b82f6',
+    secondaryHex: '#38bdf8',
+    evidenceImage: '/assets/certificates/serpapi-feature.jpg',
+    evidenceCaption: 'SerpApi Official Feature Graphic — #BuiltWithSerpApi Showcase',
+  },
+  {
+    id: 'project-archon',
+    chamberNumber: '06',
+    title: 'PROJECT ARCHON & N8N CHALLENGE',
+    subtitle: 'Workflow Automation Recognition · 1st Place (19/20) & Best Workflow',
+    category: 'Workflow Automation / Challenge Build',
+    status: 'Automation Challenge Recognition',
+    statusNote:
+      'Recognized at Newton School of Technology with 1st Place (19/20) and Best Workflow alongside Shyamli Bakale in the automation challenge; also participated in the Weekend n8n Automation Challenge under Project ARCHON. Note: Public repository Project-_Archon on GitHub is a forked HTML/CSS trading UI prototype, and internal n8n workflow JSONs are not hosted publicly.',
+    problem:
+      'Manual multi-step operational workflows require repetitive cross-tool triggers, data formatting, and conditional routing that slow down student and developer productivity.',
+    solution:
+      'Designed structured node-based n8n automation pipelines evaluated on real-world applicability, reliability, and workflow clarity—earning top leaderboard placement (19/20) and Best Workflow distinction.',
+    architecture: [
+      'Event Trigger Layer: Captures incoming user or schedule events cleanly.',
+      'Conditional Routing & Transformation: Filters, enriches, and structures payloads across nodes.',
+      'External Action Dispatch: Delivers clean outputs without manual intervention.',
+      'Evaluation Evidence: Verified 1st Place (19/20) and Best Workflow on official NST leaderboard.',
+    ],
+    individualContribution:
+      'Co-designed and built the winning automation workflow with Shyamli Bakale (1st Place 19/20 & Best Workflow) and participated in the Weekend n8n Automation Challenge (Project ARCHON).',
+    techStack: ['n8n', 'Workflow Automation', 'API Orchestration', 'HTML5', 'CSS3'],
+    repoUrl: 'https://github.com/anuradhaagaur/Project-_Archon',
+    liveUrl: 'https://project-archon-jet.vercel.app',
+    recognition: [
+      '1st Place on Top Performers Leaderboard (19/20) — with Shyamli Bakale',
+      'Best Workflow Award — with Shyamli Bakale',
+      'Weekend n8n Automation Challenge — Project ARCHON',
+    ],
+    visualKind: 'archon-automation',
+    accentHex: '#e5c76b',
+    secondaryHex: '#a855f7',
+    evidenceImage: '/assets/certificates/nst-automation-leaderboard.jpg',
+    evidenceCaption: 'Official NST Automation Leaderboard — 1st Place (19/20) & Best Workflow',
   },
 ];

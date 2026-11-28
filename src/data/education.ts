@@ -45,6 +45,7 @@ export const EDUCATION_TIMELINE: EducationStage[] = [
       'Active member of NST Developer’s Club, Shark Sphere (E-Cell), and IRIS Robotics Club.',
     ],
     linkedAchievementTitles: [
+      'Automation Challenge — 1st Place (19/20) & Best Workflow (with Shyamli Bakale)',
       'NST Vanguards — Third Position (Team Syndicate IX · SURAAG AI)',
       'Smart India Hackathon — Internal Hackathon Selection',
       'Hacktoberfest Campus Event Organizer',

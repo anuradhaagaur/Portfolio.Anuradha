@@ -13,10 +13,10 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
     const nodes = [
       { id: 'FIR & Exhibits', x: 70, y: 55, r: 16, color: '#60a5fa' },
       { id: 'Telecom Logs', x: 70, y: 165, r: 16, color: '#60a5fa' },
-      { id: 'Ingestion Core', x: 180, y: 110, r: 22, color: '#a855f7' },
-      { id: 'NLP Entity Graph', x: 300, y: 65, r: 20, color: '#c084fc' },
-      { id: 'Contradiction Matrix', x: 300, y: 160, r: 18, color: '#d4af37' },
-      { id: 'XAI Dossier', x: 420, y: 110, r: 22, color: '#e5c76b' },
+      { id: 'Ingestion Core', x: 185, y: 110, r: 22, color: '#a855f7' },
+      { id: 'NLP Entity Graph', x: 305, y: 65, r: 20, color: '#c084fc' },
+      { id: 'Contradiction Matrix', x: 305, y: 160, r: 18, color: '#d4af37' },
+      { id: 'XAI Dossier', x: 425, y: 110, r: 22, color: '#e5c76b' },
     ];
     const edges = [
       [0, 2],
@@ -45,7 +45,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
               x2={nodes[b].x}
               y2={nodes[b].y}
               stroke="#a855f7"
-              strokeOpacity="0.4"
+              strokeOpacity="0.45"
               strokeWidth="1.5"
               strokeDasharray={idx % 2 === 0 ? '4 3' : undefined}
             />
@@ -53,11 +53,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
           {nodes.map((node) => {
             const selected = activeNode === node.id;
             return (
-              <g
-                key={node.id}
-                onClick={() => setActiveNode(node.id)}
-                className="cursor-pointer"
-              >
+              <g key={node.id} onClick={() => setActiveNode(node.id)} className="cursor-pointer">
                 <circle
                   cx={node.x}
                   cy={node.y}
@@ -125,7 +121,10 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
             </span>
             <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[10px]">
               {implemented.map((item) => (
-                <div key={item.label} className="flex justify-between text-silver-muted border-b border-lavender/10 pb-0.5">
+                <div
+                  key={item.label}
+                  className="flex justify-between text-silver-muted border-b border-lavender/10 pb-0.5"
+                >
                   <span className="truncate pr-1">{item.label}</span>
                   <span className="text-ivory">{item.value}%</span>
                 </div>
@@ -139,9 +138,27 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
 
   if (kind === 'ev-confidence') {
     const stations = [
-      { name: 'Node Alpha · CCS2', confidence: 'HIGH SIGNAL', freshness: '2m ago', detour: '+1.4 km', tone: 'text-emerald-400 border-emerald-500/30' },
-      { name: 'Node Beta · Type 2', confidence: 'MIXED TELEMETRY', freshness: '38m ago', detour: '+0.6 km', tone: 'text-gold-light border-gold/30' },
-      { name: 'Node Gamma · Fast DC', confidence: 'STALE REPORT', freshness: '4h ago', detour: '+2.1 km', tone: 'text-rose-400 border-rose-500/30' },
+      {
+        name: 'Node Alpha · CCS2',
+        confidence: 'HIGH SIGNAL',
+        freshness: '2m ago',
+        detour: '+1.4 km',
+        tone: 'text-emerald-400 border-emerald-500/30',
+      },
+      {
+        name: 'Node Beta · Type 2',
+        confidence: 'MIXED TELEMETRY',
+        freshness: '38m ago',
+        detour: '+0.6 km',
+        tone: 'text-gold-light border-gold/30',
+      },
+      {
+        name: 'Node Gamma · Fast DC',
+        confidence: 'STALE REPORT',
+        freshness: '4h ago',
+        detour: '+2.1 km',
+        tone: 'text-rose-400 border-rose-500/30',
+      },
     ];
     return (
       <div className="p-4 rounded-sm bg-void/80 border border-gold/30 space-y-3">
@@ -167,7 +184,13 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
   }
 
   if (kind === 'vision-catalogue') {
-    const steps = ['Shelf Photo / Rate Card', 'Vision + OCR Tokens', 'SKU Normalization', 'Merchant Verification', 'Hyperlocal Search'];
+    const steps = [
+      'Shelf Photo / Rate Card',
+      'Vision + OCR Tokens',
+      'SKU Normalization',
+      'Merchant Verification',
+      'Hyperlocal Search',
+    ];
     return (
       <div className="p-4 rounded-sm bg-void/80 border border-portal/30">
         <div className="flex items-center justify-between mb-3">
@@ -191,7 +214,34 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ kind, scoringNote 
     );
   }
 
-  // n8n-workflow
+  if (kind === 'archon-automation') {
+    const stages = [
+      { title: 'Trigger Event', detail: 'Automated Input' },
+      { title: 'Logic & Filter', detail: 'n8n Node Routing' },
+      { title: 'Payload Transform', detail: 'Structured Output' },
+      { title: 'Leaderboard Score', detail: '19/20 · Best Workflow' },
+    ];
+    return (
+      <div className="p-4 rounded-sm bg-void/80 border border-gold/30">
+        <div className="flex items-center justify-between mb-3">
+          <span className="font-mono text-[10px] tracking-widest text-gold-light uppercase">
+            AUTOMATION CHALLENGE · WORKFLOW RECOGNITION
+          </span>
+          <span className="font-mono text-[10px] text-portal-electric">1ST PLACE · 19/20</span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {stages.map((st, i) => (
+            <div key={st.title} className="p-3 rounded bg-void-navy border border-gold/25 font-mono">
+              <div className="text-[9px] text-gold">NODE 0{i + 1}</div>
+              <div className="text-[11px] text-ivory font-semibold mt-0.5">{st.title}</div>
+              <div className="text-[10px] text-silver-dim mt-1">{st.detail}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   const workflowNodes = [
     { label: 'Trip Prompt', sub: 'n8n Trigger' },
     { label: 'SerpApi Hotels', sub: 'Search Node' },
