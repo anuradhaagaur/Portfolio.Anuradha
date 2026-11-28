@@ -58,6 +58,7 @@ export const SolarNavigatorHUD: React.FC<SolarNavigatorHUDProps> = ({
               <button
                 key={b.id}
                 type="button"
+                data-cursor="planet"
                 onClick={() => onSelectPlanet(b.targetSection, b.projectId)}
                 className="px-2.5 py-1 rounded-sm bg-[#0c1326]/90 border border-[#C8B89A]/25 font-mono text-[10px] text-[#A5A19A] hover:text-[#F4F0E8] hover:border-[#C8B89A] transition-colors"
               >

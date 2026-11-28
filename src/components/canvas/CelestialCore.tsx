@@ -697,6 +697,7 @@ export const CelestialCore: React.FC<CelestialCoreProps> = ({
             hoveredNodeRef.current = hitNode.id;
             setHoveredNode(hitNode);
             soundEngine.playHoverChime(hitNode.ringIndex);
+            window.dispatchEvent(new CustomEvent('cosmic-cursor-planet', { detail: { active: true } }));
           }
           setTooltipPos({
             x: Math.min(82, Math.max(18, ((clientX - rect.left) / rect.width) * 100)),
@@ -709,6 +710,7 @@ export const CelestialCore: React.FC<CelestialCoreProps> = ({
           if (hoveredNodeRef.current !== null) {
             hoveredNodeRef.current = null;
             setHoveredNode(null);
+            window.dispatchEvent(new CustomEvent('cosmic-cursor-planet', { detail: { active: false } }));
           }
           renderer.domElement.style.cursor = 'pointer';
           return;
@@ -718,6 +720,7 @@ export const CelestialCore: React.FC<CelestialCoreProps> = ({
       if (hoveredNodeRef.current !== null) {
         hoveredNodeRef.current = null;
         setHoveredNode(null);
+        window.dispatchEvent(new CustomEvent('cosmic-cursor-planet', { detail: { active: false } }));
       }
       renderer.domElement.style.cursor = isDragging ? 'grabbing' : 'grab';
     };
@@ -783,8 +786,11 @@ export const CelestialCore: React.FC<CelestialCoreProps> = ({
     const handlePointerLeave = () => {
       isDragging = false;
       pointerActive = 0;
-      hoveredNodeRef.current = null;
-      setHoveredNode(null);
+      if (hoveredNodeRef.current !== null) {
+        hoveredNodeRef.current = null;
+        setHoveredNode(null);
+        window.dispatchEvent(new CustomEvent('cosmic-cursor-planet', { detail: { active: false } }));
+      }
       renderer.domElement.style.cursor = 'default';
     };
 

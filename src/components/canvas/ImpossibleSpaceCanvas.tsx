@@ -904,6 +904,9 @@ export const ImpossibleSpaceCanvas: React.FC<ImpossibleSpaceCanvasProps> = ({
         const sy = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
 
         if (projVec.z < 1) {
+          if (lastHoverId !== data.bodyId) {
+            window.dispatchEvent(new CustomEvent('cosmic-cursor-planet', { detail: { active: true } }));
+          }
           lastHoverId = data.bodyId;
           setHoveredBody({
             id: data.bodyId,
@@ -919,6 +922,7 @@ export const ImpossibleSpaceCanvas: React.FC<ImpossibleSpaceCanvasProps> = ({
         if (lastHoverId !== null) {
           lastHoverId = null;
           setHoveredBody(null);
+          window.dispatchEvent(new CustomEvent('cosmic-cursor-planet', { detail: { active: false } }));
         }
       }
 

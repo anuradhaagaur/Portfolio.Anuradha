@@ -130,8 +130,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 transition={{ duration: 0.7 }}
                 onMouseEnter={() => setActiveId(project.id)}
               >
-                <TiltFrame maxTilt={2.5} glowColor="rgba(200, 184, 154, 0.12)">
-                  <article className="group rounded-sm arch-glass border border-[#C8B89A]/20 hover:border-[#C8B89A]/50 transition-colors overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-cinema-frame">
+                <TiltFrame maxTilt={2.5} glowColor="rgba(125, 211, 252, 0.14)">
+                  <article
+                    data-cursor="project"
+                    className="group rounded-sm arch-glass border border-[#C8B89A]/20 hover:border-[#C8B89A]/50 transition-colors overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-cinema-frame"
+                  >
                     <div
                       className={`lg:col-span-5 border-b lg:border-b-0 ${
                         reverseOrder

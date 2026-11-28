@@ -217,7 +217,7 @@ export function App() {
       <div className="stone-noise-overlay" aria-hidden="true" />
       <div className="fixed inset-0 cinematic-vignette z-10 pointer-events-none" aria-hidden="true" />
 
-      <CustomCursor />
+      <CustomCursor reducedMotion={reducedMotion} />
 
       {hasWebGL && !reducedMotion ? (
         <ImpossibleSpaceCanvas

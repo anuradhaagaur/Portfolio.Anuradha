@@ -277,6 +277,7 @@ export const GitHubSyncSection: React.FC = () => {
             {pageRepos.map((repo) => (
               <article
                 key={repo.id}
+                data-cursor="project"
                 className="rounded-sm bg-[#171615] border border-[#C8B89A]/18 hover:border-[#C8B89A]/45 transition-colors p-6 flex flex-col justify-between"
               >
                 <div>
