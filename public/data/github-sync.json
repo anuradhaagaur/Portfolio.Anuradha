@@ -1,10 +1,31 @@
 {
   "username": "anuradhaagaur",
-  "syncedAt": "2026-12-04T09:21:53.198Z",
+  "syncedAt": "2026-12-04T19:59:55.275Z",
   "source": "static-snapshot",
   "rateLimited": false,
   "totalPublicRepos": 20,
   "repos": [
+    {
+      "id": 1390791411,
+      "name": "NOIR",
+      "fullName": "anuradhaagaur/NOIR",
+      "description": "Streetwear Brand",
+      "htmlUrl": "https://github.com/anuradhaagaur/NOIR",
+      "homepage": "https://noir-three-henna.vercel.app",
+      "language": "CSS",
+      "topics": [],
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "size": 17675,
+      "defaultBranch": "main",
+      "createdAt": "2026-09-27T12:31:07Z",
+      "updatedAt": "2026-12-04T11:06:44Z",
+      "pushedAt": "2026-09-27T12:46:48Z",
+      "readmeExcerpt": "NOIR - Streetwear NOIR is a simple streetwear brand website created using HTML and CSS. The website focuses on a clean and minimal design inspired by music, art and everyday city life. Features - Home page with a video hero section - Streetwear collection section - Product cards with images and prices - About NOIR sect",
+      "category": "Web Development"
+    },
     {
       "id": 1475377992,
       "name": "Portfolio.Anuradha",
@@ -18,11 +39,11 @@
       "forks": 0,
       "fork": false,
       "archived": false,
-      "size": 4770,
+      "size": 4771,
       "defaultBranch": "main",
       "createdAt": "2026-11-28T08:44:23Z",
       "updatedAt": "2026-11-28T09:26:10Z",
-      "pushedAt": "2026-12-03T14:00:54Z",
+      "pushedAt": "2026-12-04T09:21:54Z",
       "readmeExcerpt": "The Impossible Space — Anuradha Gaur Immersive surreal-architectural developer portfolio for **Anuradha Gaur** (B.Tech CSE, Newton School of Technology, ADYPU), featuring a 3D WebGL architectural environment, verified open-source engineering log (`S-AI-Projects/exercism-javascript`), evidence-backed technical arsenal, ",
       "category": "Open Source"
     },
@@ -212,27 +233,6 @@
       "category": "AI / ML"
     },
     {
-      "id": 1390791411,
-      "name": "NOIR",
-      "fullName": "anuradhaagaur/NOIR",
-      "description": "Streetwear Brand",
-      "htmlUrl": "https://github.com/anuradhaagaur/NOIR",
-      "homepage": "https://noir-three-henna.vercel.app",
-      "language": "CSS",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "fork": false,
-      "archived": false,
-      "size": 17675,
-      "defaultBranch": "main",
-      "createdAt": "2026-09-27T12:31:07Z",
-      "updatedAt": "2026-09-27T12:46:51Z",
-      "pushedAt": "2026-09-27T12:46:48Z",
-      "readmeExcerpt": "NOIR - Streetwear NOIR is a simple streetwear brand website created using HTML and CSS. The website focuses on a clean and minimal design inspired by music, art and everyday city life. Features - Home page with a video hero section - Streetwear collection section - Product cards with images and prices - About NOIR sect",
-      "category": "Web Development"
-    },
-    {
       "id": 1348365533,
       "name": "SuraagSIH",
       "fullName": "anuradhaagaur/SuraagSIH",
@@ -415,9 +415,9 @@
     }
   ],
   "languageTotals": {
+    "CSS": 1,
     "TypeScript": 5,
     "HTML": 3,
-    "Python": 2,
-    "CSS": 1
+    "Python": 2
   }
 }
