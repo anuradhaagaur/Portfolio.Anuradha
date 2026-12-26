@@ -1,6 +1,6 @@
 {
   "username": "anuradhaagaur",
-  "syncedAt": "2026-12-26T03:39:32.683Z",
+  "syncedAt": "2026-12-26T12:02:01.297Z",
   "source": "static-snapshot",
   "rateLimited": false,
   "totalPublicRepos": 21,
@@ -23,7 +23,6 @@
       "createdAt": "2026-12-22T10:56:03Z",
       "updatedAt": "2026-12-22T18:28:16Z",
       "pushedAt": "2026-12-23T15:26:21Z",
-      "readmeExcerpt": "<div align=\"center\"> <img src=\"apps/dashboard/public/images/hero-islands.jpg\" alt=\"NST-Events Campus Platform Banner\" width=\"100%\" style=\"border-radius: 12px;\" /> NST-EVENTS **One Campus. Every Club. Zero Proxy Attendance.** *The unified campus event management, multi-club operations, dynamic QR attendance, and leaderb",
       "category": "JavaScript / TypeScript"
     },
     {
@@ -44,7 +43,6 @@
       "createdAt": "2026-09-27T12:31:07Z",
       "updatedAt": "2026-12-04T11:06:44Z",
       "pushedAt": "2026-09-27T12:46:48Z",
-      "readmeExcerpt": "NOIR - Streetwear NOIR is a simple streetwear brand website created using HTML and CSS. The website focuses on a clean and minimal design inspired by music, art and everyday city life. Features - Home page with a video hero section - Streetwear collection section - Product cards with images and prices - About NOIR sect",
       "category": "Web Development"
     },
     {
@@ -60,11 +58,11 @@
       "forks": 0,
       "fork": false,
       "archived": false,
-      "size": 4766,
+      "size": 4767,
       "defaultBranch": "main",
       "createdAt": "2026-11-28T08:44:23Z",
       "updatedAt": "2026-11-28T09:26:10Z",
-      "pushedAt": "2026-12-25T22:15:40Z",
+      "pushedAt": "2026-12-26T03:39:33Z",
       "readmeExcerpt": "The Impossible Space — Anuradha Gaur Immersive surreal-architectural developer portfolio for **Anuradha Gaur** (B.Tech CSE, Newton School of Technology, ADYPU), featuring a 3D WebGL architectural environment, verified open-source engineering log (`S-AI-Projects/exercism-javascript`), evidence-backed technical arsenal, ",
       "category": "Open Source"
     },
@@ -86,8 +84,7 @@
       "createdAt": "2026-11-24T12:29:28Z",
       "updatedAt": "2026-11-24T12:33:04Z",
       "pushedAt": "2026-11-24T12:30:23Z",
-      "readmeExcerpt": "THE MATRIX OF LANGUAGE An Interactive Language Model Perplexity Explorer > *\"EVERY WORD IS A PREDICTION.\"* **The Matrix of Language** is an interactive, cinematic web application that demystifies causal language modeling, tokenization, conditional probabilities, and perplexity. Designed with a cyberpunk aesthetic, it a",
-      "category": "AI / ML"
+      "category": "JavaScript / TypeScript"
     },
     {
       "id": 1468815121,
@@ -189,8 +186,7 @@
       "createdAt": "2026-10-28T06:43:09Z",
       "updatedAt": "2026-10-28T06:49:07Z",
       "pushedAt": "2026-10-28T06:44:37Z",
-      "readmeExcerpt": "The Impossible Space — Anuradha Gaur > **An immersive surreal architectural portfolio exploring artificial intelligence, software systems, and impossible geometric storytelling.** --- 🏛 Concept & Art Direction **The Impossible Space** departs from traditional grid-based developer portfolios to build an interactive, br",
-      "category": "AI / ML"
+      "category": "JavaScript / TypeScript"
     },
     {
       "id": 1425314734,
@@ -271,8 +267,7 @@
       "createdAt": "2026-08-27T10:39:32Z",
       "updatedAt": "2026-08-27T10:39:32Z",
       "pushedAt": "2026-08-27T06:24:46Z",
-      "readmeExcerpt": "Suraag AI: Forensic Intelligence Platform **Suraag AI** is a state-of-the-art, mathematically rigorous forensic intelligence and reconstruction platform. Designed for law enforcement, intelligence agencies, and elite investigators, Suraag AI fuses fragmented evidence into verifiable, multi-dimensional intelligence doss",
-      "category": "AI / ML"
+      "category": "Other Projects"
     },
     {
       "id": 1309797048,
